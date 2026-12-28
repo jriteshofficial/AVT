@@ -1,0 +1,738 @@
+{
+ "IPRX": {
+  "$re": "\\b(\\d{1,3}(?:\\.\\d{1,3}){3})\\b",
+  "i": false,
+  "m": false,
+  "s": false,
+  "bytes": false
+ },
+ "SEVW": {
+  "critical": 4,
+  "high": 3,
+  "medium": 2,
+  "low": 1,
+  "info": 0
+ },
+ "STAGE": {
+  "Reconnaissance": "recon",
+  "Discovery": "recon",
+  "Initial Access": "entry",
+  "Execution": "foothold",
+  "Persistence": "foothold",
+  "Privilege Escalation": "foothold",
+  "Defense Evasion": "foothold",
+  "Credential Access": "foothold",
+  "Lateral Movement": "spread",
+  "Collection": "spread",
+  "Command and Control": "spread",
+  "Exfiltration": "impact",
+  "Impact": "impact"
+ },
+ "USERS": [
+  "j.morgan",
+  "a.khan",
+  "s.ortiz",
+  "m.chen",
+  "r.patel",
+  "l.novak",
+  "d.okafor",
+  "e.silva",
+  "k.ito",
+  "p.weber"
+ ],
+ "HOSTS": [
+  "FIN-PC-{:02d}",
+  "HR-LAP-{:02d}",
+  "WEB-SRV-{:02d}",
+  "DB-SRV-{:02d}",
+  "ENG-WS-{:02d}",
+  "OPS-PC-{:02d}"
+ ],
+ "CTF": {
+  "brute": [
+   {
+    "$fn": "_ctf_brute"
+   },
+   "easy"
+  ],
+  "macro": [
+   {
+    "$fn": "_ctf_macro"
+   },
+   "medium"
+  ],
+  "dns": [
+   {
+    "$fn": "_ctf_dns"
+   },
+   "medium"
+  ],
+  "insider": [
+   {
+    "$fn": "_ctf_insider"
+   },
+   "medium"
+  ],
+  "ransom": [
+   {
+    "$fn": "_ctf_ransom"
+   },
+   "hard"
+  ]
+ },
+ "CTF_POINTS": 100,
+ "CTF_HINT": 25,
+ "CTF_WRONG": 10,
+ "CTF_FAST": 600,
+ "HELV": [
+  278,
+  278,
+  355,
+  556,
+  556,
+  889,
+  667,
+  191,
+  333,
+  333,
+  389,
+  584,
+  278,
+  333,
+  278,
+  278,
+  556,
+  556,
+  556,
+  556,
+  556,
+  556,
+  556,
+  556,
+  556,
+  556,
+  278,
+  278,
+  584,
+  584,
+  584,
+  556,
+  1015,
+  667,
+  667,
+  722,
+  722,
+  667,
+  611,
+  778,
+  722,
+  278,
+  500,
+  667,
+  556,
+  833,
+  722,
+  778,
+  667,
+  778,
+  722,
+  667,
+  611,
+  722,
+  667,
+  944,
+  667,
+  667,
+  611,
+  278,
+  278,
+  278,
+  469,
+  556,
+  333,
+  556,
+  556,
+  500,
+  556,
+  556,
+  278,
+  556,
+  556,
+  222,
+  222,
+  500,
+  222,
+  833,
+  556,
+  556,
+  556,
+  556,
+  333,
+  500,
+  278,
+  556,
+  500,
+  722,
+  500,
+  500,
+  500,
+  334,
+  260,
+  334,
+  584
+ ],
+ "ASCII": {
+  "—": "-",
+  "–": "-",
+  "‘": "'",
+  "’": "'",
+  "“": "\"",
+  "”": "\"",
+  "…": "...",
+  " ": " ",
+  "→": "->",
+  "•": "-",
+  "·": "-"
+ },
+ "SEVRGB": {
+  "critical": [
+   0.86,
+   0.2,
+   0.27
+  ],
+  "high": [
+   0.93,
+   0.47,
+   0.13
+  ],
+  "medium": [
+   0.85,
+   0.65,
+   0.1
+  ],
+  "low": [
+   0.2,
+   0.55,
+   0.85
+  ]
+ },
+ "NTFY_DEF": {
+  "url": "https://ntfy.sh",
+  "topic": "",
+  "token": "",
+  "state": "not_tested",
+  "error": "",
+  "tested": null,
+  "min_sev": "high",
+  "base": "",
+  "orders": true
+ },
+ "TOOLS": [
+  [
+   "nmap",
+   "\\bnmap\\b"
+  ],
+  [
+   "masscan",
+   "masscan"
+  ],
+  [
+   "zgrab",
+   "zgrab"
+  ],
+  [
+   "Hydra",
+   "\\bhydra\\b"
+  ],
+  [
+   "sqlmap",
+   "sqlmap"
+  ],
+  [
+   "Nikto",
+   "nikto"
+  ],
+  [
+   "Metasploit",
+   "metasploit|meterpreter"
+  ],
+  [
+   "Cobalt Strike",
+   "cobalt ?strike|beacon\\.dll"
+  ],
+  [
+   "Mimikatz",
+   "mimikatz|sekurlsa"
+  ],
+  [
+   "PowerShell",
+   "powershell"
+  ],
+  [
+   "curl",
+   "\\bcurl/"
+  ],
+  [
+   "Python requests",
+   "python-requests"
+  ],
+  [
+   "Go HTTP client",
+   "go-http-client"
+  ],
+  [
+   "libssh",
+   "libssh"
+  ],
+  [
+   "PuTTY",
+   "putty"
+  ],
+  [
+   "wget",
+   "\\bwget\\b"
+  ],
+  [
+   "PsExec",
+   "psexe"
+  ],
+  [
+   "certutil",
+   "certutil"
+  ]
+ ],
+ "CATALOG": [
+  [
+   "Reconnaissance",
+   [
+    [
+     "T1595",
+     "Active Scanning"
+    ],
+    [
+     "T1592",
+     "Gather Victim Host Information"
+    ],
+    [
+     "T1589",
+     "Gather Victim Identity Information"
+    ],
+    [
+     "T1598",
+     "Phishing for Information"
+    ]
+   ]
+  ],
+  [
+   "Resource Development",
+   [
+    [
+     "T1583",
+     "Acquire Infrastructure"
+    ],
+    [
+     "T1585",
+     "Establish Accounts"
+    ],
+    [
+     "T1588",
+     "Obtain Capabilities"
+    ]
+   ]
+  ],
+  [
+   "Initial Access",
+   [
+    [
+     "T1566.001",
+     "Spearphishing Attachment"
+    ],
+    [
+     "T1566.002",
+     "Spearphishing Link"
+    ],
+    [
+     "T1190",
+     "Exploit Public-Facing Application"
+    ],
+    [
+     "T1133",
+     "External Remote Services"
+    ],
+    [
+     "T1078",
+     "Valid Accounts"
+    ],
+    [
+     "T1078.001",
+     "Default Accounts"
+    ],
+    [
+     "T1078.004",
+     "Cloud Accounts"
+    ],
+    [
+     "T1200",
+     "Hardware Additions"
+    ],
+    [
+     "T1189",
+     "Drive-by Compromise"
+    ],
+    [
+     "T1195",
+     "Supply Chain Compromise"
+    ]
+   ]
+  ],
+  [
+   "Execution",
+   [
+    [
+     "T1059.001",
+     "PowerShell"
+    ],
+    [
+     "T1059.003",
+     "Windows Command Shell"
+    ],
+    [
+     "T1059.004",
+     "Unix Shell"
+    ],
+    [
+     "T1204.002",
+     "Malicious File"
+    ],
+    [
+     "T1047",
+     "Windows Management Instrumentation"
+    ],
+    [
+     "T1053.005",
+     "Scheduled Task"
+    ],
+    [
+     "T1569.002",
+     "Service Execution"
+    ],
+    [
+     "T1651",
+     "Cloud Administration Command"
+    ]
+   ]
+  ],
+  [
+   "Persistence",
+   [
+    [
+     "T1136.001",
+     "Local Account"
+    ],
+    [
+     "T1136.002",
+     "Domain Account"
+    ],
+    [
+     "T1053.003",
+     "Cron"
+    ],
+    [
+     "T1547.001",
+     "Registry Run Keys / Startup Folder"
+    ],
+    [
+     "T1543.003",
+     "Windows Service"
+    ],
+    [
+     "T1505.003",
+     "Web Shell"
+    ],
+    [
+     "T1098",
+     "Account Manipulation"
+    ],
+    [
+     "T1098.001",
+     "Additional Cloud Credentials"
+    ],
+    [
+     "T1098.003",
+     "Additional Cloud Roles"
+    ]
+   ]
+  ],
+  [
+   "Privilege Escalation",
+   [
+    [
+     "T1548.002",
+     "Bypass User Account Control"
+    ],
+    [
+     "T1068",
+     "Exploitation for Privilege Escalation"
+    ],
+    [
+     "T1055",
+     "Process Injection"
+    ],
+    [
+     "T1078.003",
+     "Local Accounts"
+    ]
+   ]
+  ],
+  [
+   "Defense Evasion",
+   [
+    [
+     "T1070.001",
+     "Clear Windows Event Logs"
+    ],
+    [
+     "T1562.001",
+     "Disable or Modify Tools"
+    ],
+    [
+     "T1562.007",
+     "Disable or Modify Cloud Firewall"
+    ],
+    [
+     "T1562.008",
+     "Disable or Modify Cloud Logs"
+    ],
+    [
+     "T1027",
+     "Obfuscated Files or Information"
+    ],
+    [
+     "T1218",
+     "System Binary Proxy Execution"
+    ],
+    [
+     "T1036",
+     "Masquerading"
+    ],
+    [
+     "T1112",
+     "Modify Registry"
+    ]
+   ]
+  ],
+  [
+   "Credential Access",
+   [
+    [
+     "T1110.001",
+     "Password Guessing"
+    ],
+    [
+     "T1110.003",
+     "Password Spraying"
+    ],
+    [
+     "T1003.001",
+     "LSASS Memory"
+    ],
+    [
+     "T1003.008",
+     "/etc/passwd and /etc/shadow"
+    ],
+    [
+     "T1555",
+     "Credentials from Password Stores"
+    ],
+    [
+     "T1557",
+     "Adversary-in-the-Middle"
+    ],
+    [
+     "T1552.001",
+     "Credentials In Files"
+    ]
+   ]
+  ],
+  [
+   "Discovery",
+   [
+    [
+     "T1046",
+     "Network Service Discovery"
+    ],
+    [
+     "T1018",
+     "Remote System Discovery"
+    ],
+    [
+     "T1087",
+     "Account Discovery"
+    ],
+    [
+     "T1082",
+     "System Information Discovery"
+    ],
+    [
+     "T1083",
+     "File and Directory Discovery"
+    ]
+   ]
+  ],
+  [
+   "Lateral Movement",
+   [
+    [
+     "T1021.001",
+     "Remote Desktop Protocol"
+    ],
+    [
+     "T1021.002",
+     "SMB/Windows Admin Shares"
+    ],
+    [
+     "T1021.004",
+     "SSH"
+    ],
+    [
+     "T1570",
+     "Lateral Tool Transfer"
+    ],
+    [
+     "T1550.002",
+     "Pass the Hash"
+    ]
+   ]
+  ],
+  [
+   "Collection",
+   [
+    [
+     "T1005",
+     "Data from Local System"
+    ],
+    [
+     "T1039",
+     "Data from Network Shared Drive"
+    ],
+    [
+     "T1114",
+     "Email Collection"
+    ],
+    [
+     "T1560",
+     "Archive Collected Data"
+    ],
+    [
+     "T1530",
+     "Data from Cloud Storage"
+    ]
+   ]
+  ],
+  [
+   "Command and Control",
+   [
+    [
+     "T1071.001",
+     "Web Protocols"
+    ],
+    [
+     "T1071.004",
+     "DNS"
+    ],
+    [
+     "T1105",
+     "Ingress Tool Transfer"
+    ],
+    [
+     "T1572",
+     "Protocol Tunneling"
+    ],
+    [
+     "T1090",
+     "Proxy"
+    ],
+    [
+     "T1219",
+     "Remote Access Software"
+    ]
+   ]
+  ],
+  [
+   "Exfiltration",
+   [
+    [
+     "T1041",
+     "Exfiltration Over C2 Channel"
+    ],
+    [
+     "T1048",
+     "Exfiltration Over Alternative Protocol"
+    ],
+    [
+     "T1567.002",
+     "Exfiltration to Cloud Storage"
+    ],
+    [
+     "T1052.001",
+     "Exfiltration over USB"
+    ]
+   ]
+  ],
+  [
+   "Impact",
+   [
+    [
+     "T1486",
+     "Data Encrypted for Impact"
+    ],
+    [
+     "T1490",
+     "Inhibit System Recovery"
+    ],
+    [
+     "T1498",
+     "Network Denial of Service"
+    ],
+    [
+     "T1485",
+     "Data Destruction"
+    ],
+    [
+     "T1489",
+     "Service Stop"
+    ],
+    [
+     "T1531",
+     "Account Access Removal"
+    ]
+   ]
+  ]
+ ],
+ "PURPLE": {
+  "brute": [
+   "brute",
+   "cred_ok"
+  ],
+  "ransom": [
+   "cmd_exec",
+   "cred_dump",
+   "ransom"
+  ],
+  "scan": [
+   "scan"
+  ],
+  "ddos": [
+   "ddos"
+  ],
+  "iot": [
+   "iot_default"
+  ],
+  "inject": [
+   "inject"
+  ],
+  "rogue": [
+   "rogue"
+  ]
+ }
+}

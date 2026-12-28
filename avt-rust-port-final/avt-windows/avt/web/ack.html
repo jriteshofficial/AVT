@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d1a">
+<title>AVT alert</title>
+<style>
+:root{--bg:#0b0d1a;--s1:#151830;--s2:#1d2140;--hair:#2b3056;--tx:#eef0ff;--mu:#9aa0c4;--ion:#7c6cff;--ok:#34d399;--warn:#fbbf24;--bad:#f43f5e}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;display:flex;flex-direction:column;padding:max(18px,env(safe-area-inset-top)) 18px 28px;background:radial-gradient(120% 50% at 50% 0,#2a1f6b44,transparent 60%),var(--bg)}
+header{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--ion),#2ad3e6);display:grid;place-items:center;font-weight:800;color:#0b0d1a}
+.sev{display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.15rem .6rem;border-radius:99px;margin-bottom:10px}
+.sev.critical{background:#f43f5e26;color:var(--bad)}.sev.high{background:#fb923c26;color:#fb923c}
+.card{background:var(--s1);border:1px solid var(--hair);border-radius:18px;padding:18px;margin-bottom:16px}
+h1{font-size:1.25rem;margin:.1rem 0 .4rem;line-height:1.2}
+.brief{color:#d6d9f2;font-size:.98rem}
+.meta{color:var(--mu);font-size:.85rem;margin-top:10px}
+.btns{display:grid;gap:10px;margin-top:4px}
+button{font:600 1.02rem system-ui;border:0;border-radius:14px;padding:16px;color:var(--tx);background:var(--s2);cursor:pointer;touch-action:manipulation}
+button.ack{background:linear-gradient(135deg,#1f9d6a,#22c58b);color:#04140d}
+button.esc{background:#2a2550;color:#cdbcff}
+button.fp{background:#2a1d2a;color:#ffc2cc}
+button:disabled{opacity:.5}
+button:focus-visible{outline:2px solid #2ad3e6;outline-offset:2px}
+.done{text-align:center;padding:30px 10px}
+.done .ic{width:66px;height:66px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;font-size:30px;background:#22c58b22;color:var(--ok)}
+.done.warn .ic{background:#fbbf2422;color:var(--warn)}
+.msg{color:var(--mu);font-size:.95rem}
+.foot{margin-top:auto;color:var(--mu);font-size:.8rem;text-align:center;padding-top:20px}
+.note{font-size:.8rem;color:var(--mu);margin-top:14px}
+.err{color:#ffb4c0}
+@media (prefers-reduced-motion:no-preference){.card{animation:in .3s both}}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+:root{--bg:#050e18;--s1:#0a1825;--s2:#102334;--hair:#203949;--tx:#e9f4f6;--mu:#9cb5c3;--ion:#6b53ca;--sig:#61e8ce}
+body{background:radial-gradient(ellipse at 50% 0%,#103741,transparent 55%),var(--bg)}
+.card{border-radius:18px;box-shadow:0 12px 40px #030a1840}
+button{min-height:44px}button:focus-visible{outline:2px solid var(--sig)}
+</style>
+</head>
+<body>
+<header><div class="logo">A</div><b>AVT on-call</b></header>
+<main id="app"><div class="card"><p class="msg">Loading the alert…</p></div></main>
+<div class="foot">You are responding to an AVT security alert. Acknowledging takes ownership; containment still needs your approval inside AVT.</div>
+<script src="/js/ack.js"></script>
+</body>
+</html>

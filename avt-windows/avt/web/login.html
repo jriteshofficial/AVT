@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in · AVT</title>
+<link rel="stylesheet" href="css/login.css?v=5.6.3">
+</head>
+<body>
+<section class="art" aria-label="AVT">
+  <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 2l8 3.2v6.3c0 5.2-3.4 8.8-8 10.5-4.6-1.7-8-5.3-8-10.5V5.2z"/><path d="M12 7l4 1.6v3.2c0 2.6-1.7 4.4-4 5.2-2.3-.8-4-2.6-4-5.2V8.6z"/><path d="M10.4 12l1.2 1.2 2.2-2.4"/></svg><b>AVT</b></div>
+  <h1>Understand the threat. Protect the environment. Prove the defense.</h1>
+  <p>Every account is confirmed by e-mail and approved by an administrator before it gets a role. Every sign-in, approval and role change is written to a tamper-evident audit log.</p>
+  <div class="loop" aria-label="Operating principle"><span>Discover</span><span>Verify</span><span>Understand</span><span>Investigate</span><span>Validate</span><span>Approve</span><span>Improve</span></div>
+</section>
+<main>
+<div class="card">
+  <div class="msg" id="msg" role="status" aria-live="polite"></div>
+
+  <form id="f-login" data-view="login" novalidate>
+    <h2>Sign in</h2><p class="lead">Use your AVT account.</p>
+    <label for="l_login">E-mail or username</label><input id="l_login" autocomplete="username" required>
+    <label for="l_pw">Password</label><input id="l_pw" type="password" autocomplete="current-password" required>
+    <button class="go" type="submit">Sign in</button>
+    <div class="links"><button type="button" class="lnk" data-go="forgot">Forgot password?</button><button type="button" class="lnk" data-go="register" id="toReg">Create an account</button></div>
+  </form>
+
+  <form id="f-mfa" data-view="mfa" novalidate hidden>
+    <h2>Two-step sign-in</h2><p class="lead">Enter the 6-digit code from your authenticator app.</p>
+    <div id="mCodeBox"><label for="m_code">Code</label><input id="m_code" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></div>
+    <div id="mRcBox" hidden><label for="m_rc">Recovery code</label><input id="m_rc" class="code" autocomplete="off" maxlength="11" placeholder="XXXXX-XXXXX"><p class="hint">Each recovery code works once. After signing in, make new codes under My account.</p></div>
+    <button class="go" type="submit">Verify and sign in</button>
+    <div class="links"><button type="button" class="lnk" data-go="login">Back</button><button type="button" class="lnk" id="useRc">Use a recovery code instead</button></div>
+  </form>
+
+  <form id="f-register" data-view="register" novalidate hidden>
+    <h2>Create an account</h2><p class="lead">After you confirm your e-mail, an administrator reviews your account and assigns your role.</p>
+    <div class="row2"><div><label for="r_name">Full name</label><input id="r_name" autocomplete="name" required></div><div><label for="r_user">Username</label><input id="r_user" autocomplete="username" pattern="[A-Za-z0-9._-]{3,32}" required></div></div>
+    <label for="r_email">E-mail address</label><input id="r_email" type="email" autocomplete="email" required>
+    <label for="r_org">Organization</label><input id="r_org" autocomplete="organization" placeholder="Optional">
+    <label for="r_role">Role you are requesting</label><select id="r_role"></select>
+    <p class="hint">This is only a request. Administrator roles are never available here.</p>
+    <div class="row2"><div><label for="r_pw">Password</label><input id="r_pw" type="password" autocomplete="new-password" minlength="12" required></div><div><label for="r_pw2">Confirm password</label><input id="r_pw2" type="password" autocomplete="new-password" required></div></div>
+    <p class="hint">At least 12 characters. A short sentence works well.</p>
+    <label class="chk"><input type="checkbox" id="r_terms"> I agree to use AVT only for authorized security work in my organization.</label>
+    <button class="go" type="submit">Create account</button>
+    <div class="links"><button type="button" class="lnk" data-go="login">I already have an account</button><button type="button" class="lnk" data-go="resend">Resend confirmation link</button></div>
+  </form>
+
+  <form id="f-forgot" data-view="forgot" novalidate hidden>
+    <h2>Reset your password</h2><p class="lead">We send a link that works once and expires in 30 minutes.</p>
+    <label for="fg_email">E-mail address</label><input id="fg_email" type="email" autocomplete="email" required>
+    <button class="go" type="submit">Send reset link</button>
+    <div class="links"><button type="button" class="lnk" data-go="login">Back to sign in</button></div>
+  </form>
+
+  <form id="f-resend" data-view="resend" novalidate hidden>
+    <h2>Resend confirmation</h2><p class="lead">For accounts that have not confirmed their e-mail yet.</p>
+    <label for="rs_email">E-mail address</label><input id="rs_email" type="email" autocomplete="email" required>
+    <button class="go" type="submit">Send a new link</button>
+    <div class="links"><button type="button" class="lnk" data-go="login">Back to sign in</button></div>
+  </form>
+
+  <form id="f-reset" data-view="reset" novalidate hidden>
+    <h2 id="pwTitle">Choose a new password</h2><p class="lead" id="pwLead">This signs you out everywhere.</p>
+    <label for="n_pw">New password</label><input id="n_pw" type="password" autocomplete="new-password" minlength="12" required>
+    <label for="n_pw2">Confirm new password</label><input id="n_pw2" type="password" autocomplete="new-password" required>
+    <p class="hint">At least 12 characters. A short sentence works well.</p>
+    <button class="go" type="submit" id="pwBtn">Save password</button>
+  </form>
+
+  <form id="f-setup" data-view="setup" novalidate hidden>
+    <h2>Set up accounts</h2><p class="lead">Create the Super Administrator. You need the one-time setup code that AVT printed when it started; it is also in the file <b>.setup_code</b> next to the AVT database.</p>
+    <label for="s_code">Setup code</label><input id="s_code" autocomplete="off" placeholder="XXXX-XXXX-XXXX-XXXX" required>
+    <div class="row2"><div><label for="s_name">Full name</label><input id="s_name" autocomplete="name" required></div><div><label for="s_user">Username</label><input id="s_user" autocomplete="username" required></div></div>
+    <label for="s_email">E-mail address</label><input id="s_email" type="email" autocomplete="email" required>
+    <div class="row2"><div><label for="s_pw">Password</label><input id="s_pw" type="password" autocomplete="new-password" minlength="12" required></div><div><label for="s_pw2">Confirm password</label><input id="s_pw2" type="password" autocomplete="new-password" required></div></div>
+    <p class="hint">After the first sign-in you set up two-step sign-in; it is required for administrator roles.</p>
+    <button class="go" type="submit">Create Super Administrator</button>
+    <div class="links" id="noAcc" hidden><a class="lnk" href="/">Keep using AVT without accounts for now</a></div>
+  </form>
+
+  <p class="note" id="mailNote"></p>
+</div>
+</main>
+<script src="js/login.js?v=5.6.3"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+ "PREFIX": "enc:1:",
+ "EXTRA": [
+  {
+   "$fn": "vault_locations"
+  },
+  {
+   "$fn": "en_vault"
+  }
+ ]
+}

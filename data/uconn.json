@@ -1,0 +1,780 @@
+{
+ "F": {
+  "$fn": "<lambda>"
+ },
+ "TLS": [
+  {
+   "k": "verify_tls",
+   "label": "Check the server's TLS certificate",
+   "type": "checkbox",
+   "help": "Leave on. Turn off only for a lab server with a self-signed certificate.",
+   "default": true
+  },
+  {
+   "k": "ca_file",
+   "label": "CA certificate file (optional)",
+   "type": "text",
+   "help": "Path on this computer to the PEM file of your own certificate authority."
+  }
+ ],
+ "SEVS": [
+  "low",
+  "medium",
+  "high",
+  "critical"
+ ],
+ "MAP_FIELDS": [
+  {
+   "k": "f_time",
+   "label": "Field: time",
+   "type": "text",
+   "help": "Dot path, for example createdDateTime or _source.@timestamp. Empty = now."
+  },
+  {
+   "k": "f_sev",
+   "label": "Field: severity",
+   "type": "text",
+   "help": "For example severity. Words (low, high, critical, warning, error) and numbers (1-10) are understood."
+  },
+  {
+   "k": "f_title",
+   "label": "Field: title",
+   "type": "text",
+   "help": "For example title or rule.name"
+  },
+  {
+   "k": "f_src",
+   "label": "Field: source address",
+   "type": "text",
+   "help": "For example src_ip or source.ip"
+  },
+  {
+   "k": "f_dst",
+   "label": "Field: destination address",
+   "type": "text",
+   "help": "For example dst_ip or destination.ip"
+  },
+  {
+   "k": "f_host",
+   "label": "Field: host name",
+   "type": "text",
+   "help": "For example computerDnsName"
+  },
+  {
+   "k": "f_msg",
+   "label": "Field: message",
+   "type": "text",
+   "help": "For example description"
+  },
+  {
+   "k": "f_id",
+   "label": "Field: unique id",
+   "type": "text",
+   "help": "Used to skip records AVT already has. For example id."
+  }
+ ],
+ "MIN_SEV": {
+  "k": "min_sev",
+  "label": "Open an incident from severity",
+  "type": "select",
+  "help": "",
+  "options": [
+   [
+    "critical",
+    "critical"
+   ],
+   [
+    "high",
+    "high and above"
+   ],
+   [
+    "medium",
+    "medium and above"
+   ],
+   [
+    "never",
+    "never (events only)"
+   ]
+  ],
+  "default": "high"
+ },
+ "KINDS": {
+  "rest": {
+   "name": "Any REST API",
+   "cat": "Universal",
+   "logo": "REST",
+   "what": "Pulls records from any JSON API on a schedule and maps their fields. Works with Microsoft Defender, Microsoft Graph Security, Elastic, OpenSearch, Okta, CrowdSec and more.",
+   "fields": [
+    {
+     "k": "url",
+     "label": "Records address",
+     "type": "text",
+     "help": "The full address that returns the records. {since} is replaced by the time of the newest record AVT already has (ISO 8601)."
+    },
+    {
+     "k": "method",
+     "label": "Method",
+     "type": "select",
+     "help": "",
+     "options": [
+      [
+       "GET",
+       "GET"
+      ],
+      [
+       "POST",
+       "POST"
+      ]
+     ],
+     "default": "GET"
+    },
+    {
+     "k": "body_type",
+     "label": "Body format",
+     "type": "select",
+     "help": "",
+     "options": [
+      [
+       "json",
+       "JSON"
+      ],
+      [
+       "form",
+       "Form fields (a=1&b=2), for Splunk"
+      ]
+     ],
+     "default": "json",
+     "show_if": "method=POST"
+    },
+    {
+     "k": "body",
+     "label": "Request body (POST only)",
+     "type": "textarea",
+     "help": "{since} works here too.",
+     "show_if": "method=POST"
+    },
+    {
+     "k": "auth",
+     "label": "Sign-in",
+     "type": "select",
+     "help": "",
+     "options": [
+      [
+       "none",
+       "None"
+      ],
+      [
+       "bearer",
+       "Bearer token"
+      ],
+      [
+       "header",
+       "Key in a header"
+      ],
+      [
+       "basic",
+       "User name and password"
+      ],
+      [
+       "oauth2",
+       "OAuth 2.0 client credentials"
+      ]
+     ],
+     "default": "bearer"
+    },
+    {
+     "k": "header_name",
+     "label": "Header name",
+     "type": "text",
+     "help": "For example X-Api-Key, or Authorization with a value like 'SSWS ...' or 'ApiKey ...'.",
+     "show_if": "auth=header"
+    },
+    {
+     "k": "user",
+     "label": "User name or client ID",
+     "type": "text",
+     "help": "",
+     "show_if": "auth=basic|oauth2"
+    },
+    {
+     "k": "secret",
+     "label": "Token, key, password or client secret",
+     "type": "password",
+     "help": "",
+     "secret": true
+    },
+    {
+     "k": "token_url",
+     "label": "Token address (OAuth 2.0)",
+     "type": "text",
+     "help": "For Microsoft: https://login.microsoftonline.com/<tenant id>/oauth2/v2.0/token",
+     "show_if": "auth=oauth2"
+    },
+    {
+     "k": "scope",
+     "label": "Scope (OAuth 2.0)",
+     "type": "text",
+     "help": "For example https://graph.microsoft.com/.default",
+     "show_if": "auth=oauth2"
+    },
+    {
+     "k": "records",
+     "label": "Where the records are",
+     "type": "text",
+     "help": "Dot path to the list, for example value or hits.hits. Empty = the answer itself is the list."
+    },
+    {
+     "k": "f_time",
+     "label": "Field: time",
+     "type": "text",
+     "help": "Dot path, for example createdDateTime or _source.@timestamp. Empty = now."
+    },
+    {
+     "k": "f_sev",
+     "label": "Field: severity",
+     "type": "text",
+     "help": "For example severity. Words (low, high, critical, warning, error) and numbers (1-10) are understood."
+    },
+    {
+     "k": "f_title",
+     "label": "Field: title",
+     "type": "text",
+     "help": "For example title or rule.name"
+    },
+    {
+     "k": "f_src",
+     "label": "Field: source address",
+     "type": "text",
+     "help": "For example src_ip or source.ip"
+    },
+    {
+     "k": "f_dst",
+     "label": "Field: destination address",
+     "type": "text",
+     "help": "For example dst_ip or destination.ip"
+    },
+    {
+     "k": "f_host",
+     "label": "Field: host name",
+     "type": "text",
+     "help": "For example computerDnsName"
+    },
+    {
+     "k": "f_msg",
+     "label": "Field: message",
+     "type": "text",
+     "help": "For example description"
+    },
+    {
+     "k": "f_id",
+     "label": "Field: unique id",
+     "type": "text",
+     "help": "Used to skip records AVT already has. For example id."
+    },
+    {
+     "k": "min_sev",
+     "label": "Open an incident from severity",
+     "type": "select",
+     "help": "",
+     "options": [
+      [
+       "critical",
+       "critical"
+      ],
+      [
+       "high",
+       "high and above"
+      ],
+      [
+       "medium",
+       "medium and above"
+      ],
+      [
+       "never",
+       "never (events only)"
+      ]
+     ],
+     "default": "high"
+    },
+    {
+     "k": "every_s",
+     "label": "Fetch every N seconds",
+     "type": "number",
+     "help": "",
+     "default": 300
+    },
+    {
+     "k": "verify_tls",
+     "label": "Check the server's TLS certificate",
+     "type": "checkbox",
+     "help": "Leave on. Turn off only for a lab server with a self-signed certificate.",
+     "default": true
+    },
+    {
+     "k": "ca_file",
+     "label": "CA certificate file (optional)",
+     "type": "text",
+     "help": "Path on this computer to the PEM file of your own certificate authority."
+    }
+   ]
+  },
+  "syslog": {
+   "name": "Syslog receiver",
+   "cat": "Universal",
+   "logo": "SYS",
+   "what": "Receives syslog from firewalls, routers and switches on its own UDP port. Understands CEF, LEEF, key=value (FortiGate, Sophos), pfSense / OPNsense filterlog and plain syslog.",
+   "fields": [
+    {
+     "k": "port",
+     "label": "UDP port",
+     "type": "number",
+     "help": "Between 1024 and 65535, not used by anything else. Point the device's remote syslog at this computer and port.",
+     "default": 5515
+    },
+    {
+     "k": "senders",
+     "label": "Accepted senders",
+     "type": "text",
+     "help": "Comma separated addresses or networks, for example 192.168.1.1, 10.0.0.0/24. Messages from anyone else are dropped."
+    },
+    {
+     "k": "format",
+     "label": "Message format",
+     "type": "select",
+     "help": "",
+     "options": [
+      [
+       "auto",
+       "Detect automatically"
+      ],
+      [
+       "cef",
+       "CEF (ArcSight)"
+      ],
+      [
+       "leef",
+       "LEEF (QRadar)"
+      ],
+      [
+       "kv",
+       "key=value (FortiGate, Sophos)"
+      ],
+      [
+       "pfsense",
+       "pfSense / OPNsense filterlog"
+      ],
+      [
+       "syslog",
+       "Plain syslog"
+      ]
+     ],
+     "default": "auto"
+    },
+    {
+     "k": "min_sev",
+     "label": "Open an incident from severity",
+     "type": "select",
+     "help": "",
+     "options": [
+      [
+       "critical",
+       "critical"
+      ],
+      [
+       "high",
+       "high and above"
+      ],
+      [
+       "medium",
+       "medium and above"
+      ],
+      [
+       "never",
+       "never (events only)"
+      ]
+     ],
+     "default": "high"
+    }
+   ]
+  },
+  "logfile": {
+   "name": "Any log file",
+   "cat": "Universal",
+   "logo": "LOG",
+   "what": "Follows any log file on this computer: JSON lines with field mapping, or text lines matched by a regular expression with named groups.",
+   "fields": [
+    {
+     "k": "path",
+     "label": "Path to the log file",
+     "type": "text",
+     "help": "The full path, for example /var/log/myapp/security.log"
+    },
+    {
+     "k": "format",
+     "label": "Line format",
+     "type": "select",
+     "help": "",
+     "options": [
+      [
+       "json",
+       "JSON lines"
+      ],
+      [
+       "regex",
+       "Text, regular expression"
+      ]
+     ],
+     "default": "json"
+    },
+    {
+     "k": "regex",
+     "label": "Regular expression (text lines)",
+     "type": "text",
+     "help": "Named groups: time, sev, title, src, dst, host, msg. Example: (?P<time>\\S+ \\S+) (?P<sev>\\w+) (?P<src>[\\d.]+) (?P<msg>.*)",
+     "show_if": "format=regex"
+    },
+    {
+     "k": "f_time",
+     "label": "Field: time",
+     "type": "text",
+     "help": "Dot path, for example createdDateTime or _source.@timestamp. Empty = now."
+    },
+    {
+     "k": "f_sev",
+     "label": "Field: severity",
+     "type": "text",
+     "help": "For example severity. Words (low, high, critical, warning, error) and numbers (1-10) are understood."
+    },
+    {
+     "k": "f_title",
+     "label": "Field: title",
+     "type": "text",
+     "help": "For example title or rule.name"
+    },
+    {
+     "k": "f_src",
+     "label": "Field: source address",
+     "type": "text",
+     "help": "For example src_ip or source.ip"
+    },
+    {
+     "k": "f_dst",
+     "label": "Field: destination address",
+     "type": "text",
+     "help": "For example dst_ip or destination.ip"
+    },
+    {
+     "k": "f_host",
+     "label": "Field: host name",
+     "type": "text",
+     "help": "For example computerDnsName"
+    },
+    {
+     "k": "f_msg",
+     "label": "Field: message",
+     "type": "text",
+     "help": "For example description"
+    },
+    {
+     "k": "min_sev",
+     "label": "Open an incident from severity",
+     "type": "select",
+     "help": "",
+     "options": [
+      [
+       "critical",
+       "critical"
+      ],
+      [
+       "high",
+       "high and above"
+      ],
+      [
+       "medium",
+       "medium and above"
+      ],
+      [
+       "never",
+       "never (events only)"
+      ]
+     ],
+     "default": "high"
+    }
+   ]
+  }
+ },
+ "PRESETS": [
+  {
+   "id": "mde",
+   "kind": "rest",
+   "name": "Microsoft Defender for Endpoint",
+   "what": "Alerts from Defender for Endpoint (app registration with Alert.Read.All).",
+   "cfg": {
+    "url": "https://api.securitycenter.microsoft.com/api/alerts?$top=100&$orderby=alertCreationTime%20desc",
+    "auth": "oauth2",
+    "token_url": "https://login.microsoftonline.com/<tenant id>/oauth2/v2.0/token",
+    "scope": "https://api.securitycenter.microsoft.com/.default",
+    "records": "value",
+    "f_time": "alertCreationTime",
+    "f_sev": "severity",
+    "f_title": "title",
+    "f_host": "computerDnsName",
+    "f_msg": "description",
+    "f_id": "id"
+   }
+  },
+  {
+   "id": "graph",
+   "kind": "rest",
+   "name": "Microsoft Sentinel / Defender XDR (Graph Security)",
+   "what": "Alerts from Microsoft Graph security alerts_v2 (SecurityAlert.Read.All).",
+   "cfg": {
+    "url": "https://graph.microsoft.com/v1.0/security/alerts_v2?$top=50&$filter=createdDateTime%20ge%20{since}",
+    "auth": "oauth2",
+    "token_url": "https://login.microsoftonline.com/<tenant id>/oauth2/v2.0/token",
+    "scope": "https://graph.microsoft.com/.default",
+    "records": "value",
+    "f_time": "createdDateTime",
+    "f_sev": "severity",
+    "f_title": "title",
+    "f_msg": "description",
+    "f_id": "id"
+   }
+  },
+  {
+   "id": "elastic",
+   "kind": "rest",
+   "name": "Elastic Security / OpenSearch",
+   "what": "Detection alerts from the security alerts index (API key with read access).",
+   "cfg": {
+    "url": "https://<elastic>:9200/.alerts-security.alerts-default/_search",
+    "method": "POST",
+    "body": "{\"size\":100,\"sort\":[{\"@timestamp\":\"desc\"}],\"query\":{\"range\":{\"@timestamp\":{\"gt\":\"{since}\"}}}}",
+    "auth": "header",
+    "header_name": "Authorization",
+    "records": "hits.hits",
+    "f_time": "_source.@timestamp",
+    "f_sev": "_source.kibana.alert.severity",
+    "f_title": "_source.kibana.alert.rule.name",
+    "f_src": "_source.source.ip",
+    "f_dst": "_source.destination.ip",
+    "f_host": "_source.host.name",
+    "f_id": "_id"
+   }
+  },
+  {
+   "id": "splunk",
+   "kind": "rest",
+   "name": "Splunk (search API)",
+   "what": "Results of a Splunk search, for example notable events (authentication token with search rights; port 8089).",
+   "cfg": {
+    "url": "https://<splunk>:8089/services/search/jobs",
+    "method": "POST",
+    "body_type": "form",
+    "body": "search=search index=notable earliest=-15m | table _time, severity, rule_name, src, dest, user, event_id&exec_mode=oneshot&output_mode=json&count=200",
+    "auth": "bearer",
+    "records": "results",
+    "f_time": "_time",
+    "f_sev": "severity",
+    "f_title": "rule_name",
+    "f_src": "src",
+    "f_dst": "dest",
+    "f_msg": "user",
+    "f_id": "event_id"
+   }
+  },
+  {
+   "id": "okta",
+   "kind": "rest",
+   "name": "Okta System Log",
+   "what": "Sign-in and admin events (API token; value 'SSWS <token>').",
+   "cfg": {
+    "url": "https://<your org>.okta.com/api/v1/logs?since={since}&limit=200",
+    "auth": "header",
+    "header_name": "Authorization",
+    "records": "",
+    "f_time": "published",
+    "f_sev": "severity",
+    "f_title": "displayMessage",
+    "f_src": "client.ipAddress",
+    "f_msg": "outcome.reason",
+    "f_id": "uuid",
+    "min_sev": "medium"
+   }
+  },
+  {
+   "id": "crowdsec",
+   "kind": "rest",
+   "name": "CrowdSec (decisions)",
+   "what": "Addresses your CrowdSec agents decided to block (bouncer API key).",
+   "cfg": {
+    "url": "http://127.0.0.1:8080/v1/decisions",
+    "auth": "header",
+    "header_name": "X-Api-Key",
+    "records": "",
+    "f_title": "scenario",
+    "f_src": "value",
+    "f_id": "id",
+    "min_sev": "never"
+   }
+  },
+  {
+   "id": "pfsense",
+   "kind": "syslog",
+   "name": "pfSense / OPNsense",
+   "what": "Firewall log (Status, System Logs, Settings, Remote logging).",
+   "cfg": {
+    "format": "pfsense",
+    "port": 5515
+   }
+  },
+  {
+   "id": "fortigate",
+   "kind": "syslog",
+   "name": "Fortinet FortiGate",
+   "what": "Traffic, IPS and event logs in key=value form (config log syslogd setting).",
+   "cfg": {
+    "format": "kv",
+    "port": 5516
+   }
+  },
+  {
+   "id": "paloalto",
+   "kind": "syslog",
+   "name": "Palo Alto Networks",
+   "what": "Threat and traffic logs as CEF (syslog server profile with the CEF format).",
+   "cfg": {
+    "format": "cef",
+    "port": 5517
+   }
+  },
+  {
+   "id": "checkpoint",
+   "kind": "syslog",
+   "name": "Check Point",
+   "what": "Logs forwarded by Log Exporter in CEF or LEEF.",
+   "cfg": {
+    "format": "auto",
+    "port": 5518
+   }
+  },
+  {
+   "id": "unifi",
+   "kind": "syslog",
+   "name": "Ubiquiti UniFi",
+   "what": "Security and system events (SIEM integration, CEF).",
+   "cfg": {
+    "format": "cef",
+    "port": 5519
+   }
+  },
+  {
+   "id": "sophos",
+   "kind": "syslog",
+   "name": "Sophos Firewall",
+   "what": "Firewall and IPS logs in key=value form.",
+   "cfg": {
+    "format": "kv",
+    "port": 5520
+   }
+  },
+  {
+   "id": "cisco",
+   "kind": "syslog",
+   "name": "Cisco ASA / FTD / IOS",
+   "what": "Plain syslog from Cisco devices.",
+   "cfg": {
+    "format": "syslog",
+    "port": 5521
+   }
+  },
+  {
+   "id": "mikrotik",
+   "kind": "syslog",
+   "name": "MikroTik RouterOS",
+   "what": "Plain syslog (System, Logging, remote action).",
+   "cfg": {
+    "format": "syslog",
+    "port": 5522
+   }
+  },
+  {
+   "id": "jsonl",
+   "kind": "logfile",
+   "name": "Application JSON log",
+   "what": "Any app that writes one JSON object per line.",
+   "cfg": {
+    "format": "json",
+    "f_time": "timestamp",
+    "f_sev": "level",
+    "f_title": "message",
+    "f_src": "client_ip"
+   }
+  }
+ ],
+ "WORD": {
+  "info": 0,
+  "informational": 0,
+  "information": 0,
+  "notice": 0,
+  "debug": 0,
+  "low": 0,
+  "minor": 0,
+  "unknown": 0,
+  "medium": 1,
+  "moderate": 1,
+  "warning": 1,
+  "warn": 1,
+  "major": 2,
+  "high": 2,
+  "error": 2,
+  "err": 2,
+  "severe": 2,
+  "critical": 3,
+  "crit": 3,
+  "very-high": 3,
+  "veryhigh": 3,
+  "alert": 3,
+  "emergency": 3,
+  "emerg": 3,
+  "fatal": 3
+ },
+ "PRI": {
+  "$re": "^<(\\d{1,3})>",
+  "i": false,
+  "m": false,
+  "s": false,
+  "bytes": false
+ },
+ "KV": {
+  "$re": "([A-Za-z_][A-Za-z0-9_.-]*)=(\"(?:[^\"\\\\]|\\\\.)*\"|\\S*)",
+  "i": false,
+  "m": false,
+  "s": false,
+  "bytes": false
+ },
+ "IPS": {
+  "$re": "\\b(\\d{1,3}(?:\\.\\d{1,3}){3})\\b",
+  "i": false,
+  "m": false,
+  "s": false,
+  "bytes": false
+ },
+ "PARSERS": {
+  "cef": {
+   "$fn": "parse_cef"
+  },
+  "leef": {
+   "$fn": "parse_leef"
+  },
+  "kv": {
+   "$fn": "parse_kv"
+  },
+  "pfsense": {
+   "$fn": "parse_pfsense"
+  },
+  "syslog": {
+   "$fn": "parse_syslog"
+  }
+ }
+}

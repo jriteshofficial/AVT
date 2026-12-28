@@ -1,0 +1,179 @@
+{
+ "USER_OK": [
+  "/api/ask",
+  "/api/x/assist",
+  "/api/x/voice",
+  "/api/x/unlock",
+  "/api/x/pinreset",
+  "/api/x/logsearch",
+  "/api/x/tts",
+  "/api/ingest",
+  "/api/x/wifi",
+  "/api/x/investigate",
+  "/api/x/analyze",
+  "/api/x/timemachine",
+  "/api/x/fix",
+  "/api/x/layout",
+  "/api/x/hubin/",
+  "/api/x/rtsession",
+  "/api/x/maya/",
+  "/api/x/evverify",
+  "/api/x/search",
+  "/api/auth/",
+  "/api/x/prefs",
+  "/api/x/connin/",
+  "/api/x/topo/"
+ ],
+ "PORTS": {
+  "21": "FTP",
+  "22": "SSH",
+  "23": "Telnet",
+  "25": "SMTP",
+  "53": "DNS",
+  "80": "HTTP",
+  "110": "POP3",
+  "135": "Windows RPC",
+  "139": "NetBIOS",
+  "143": "IMAP",
+  "443": "HTTPS",
+  "445": "Windows file sharing",
+  "1433": "SQL Server",
+  "1521": "Oracle database",
+  "3306": "MySQL database",
+  "3389": "Remote Desktop",
+  "5432": "PostgreSQL database",
+  "5900": "VNC",
+  "6379": "Redis",
+  "8080": "HTTP (alt)",
+  "27017": "MongoDB"
+ },
+ "RISKY": {
+  "21": "FTP sends passwords unencrypted",
+  "23": "Telnet sends everything unencrypted; switch it off",
+  "3389": "Remote Desktop should not be open to the whole network",
+  "5900": "VNC is often weakly protected",
+  "445": "File sharing is a common ransomware path; limit who can reach it",
+  "6379": "Redis is often left without a password",
+  "27017": "MongoDB is often left without a password"
+ },
+ "DBPORTS": [
+  1433,
+  1521,
+  3306,
+  5432,
+  6379,
+  27017
+ ],
+ "KW": {
+  "disconnect": "disconnect|deauth|disassoc|went offline|link down|connection lost",
+  "roaming": "\\broam|moved to|reassoc",
+  "latency": "latency|high rtt|slow response|response time",
+  "packet_loss": "packet loss|dropped packets|loss \\d+ ?%",
+  "retry": "\\bretr(y|ies|ansmi)",
+  "timeout": "time[d ]?-?out",
+  "auth_fail": "auth(entication)? fail|failed (login|password)|4-way handshake|wrong password|eap fail",
+  "dhcp": "dhcp.{0,30}(fail|nak|no lease|timeout|exhaust)",
+  "interference": "interference|noise floor|channel busy|radar detected|\\bdfs\\b|co-channel"
+ },
+ "ADVICE": {
+  "disconnect": "Clients are dropping. Check signal at their location, access-point load, and whether the access point restarted.",
+  "roaming": "Clients move between access points often. Check overlap and transmit power; sticky or ping-pong roaming hurts calls and video.",
+  "latency": "Slow responses. Compare with processor load on the server and with the uplink; check for a saturated link.",
+  "packet_loss": "Packets are being lost. Look for interference, bad cabling or an overloaded access point.",
+  "retry": "Many retransmissions usually mean interference or weak signal. Review channel choice and access-point placement.",
+  "timeout": "Time-outs. Check the service the clients were reaching (DNS, DHCP, RADIUS) and the path to it.",
+  "auth_fail": "Logins are failing. Check the RADIUS server, expired passwords and certificate dates; many failures from one source can be password guessing.",
+  "dhcp": "Address assignment is failing. Check whether the DHCP pool is full and the lease time.",
+  "interference": "Interference reported. Change channel, reduce channel width, or move the access point away from the source."
+ },
+ "AGENTS": [
+  [
+   "Server agent",
+   "Processor, memory, disk and servers",
+   {
+    "$fn": "a_server"
+   },
+   "server|slow|cpu|processor|memory|ram|disk|performance|everything|all|infrastructure|campus"
+  ],
+  [
+   "Network agent",
+   "Devices, links and this computer's connection",
+   {
+    "$fn": "a_network"
+   },
+   "network|slow|offline|device|connect|internet|latency|everything|all|infrastructure|campus"
+  ],
+  [
+   "Wi-Fi agent",
+   "Wi-Fi users, signal and log patterns",
+   {
+    "$fn": "a_wifi"
+   },
+   "wi-?fi|wireless|signal|roam|disconnect|slow|everything|all|campus|library"
+  ],
+  [
+   "Security agent",
+   "Detections and open incidents",
+   {
+    "$fn": "a_security"
+   },
+   "secur|attack|incident|threat|hack|critical|problem|everything|all|campus"
+  ],
+  [
+   "Web filter agent",
+   "Blocked websites and lookups",
+   {
+    "$fn": "a_web"
+   },
+   "web|site|dns|block|filter|everything|all"
+  ],
+  [
+   "Database agent",
+   "Database services on your servers",
+   {
+    "$fn": "a_database"
+   },
+   "database|sql|db|slow|everything|all|infrastructure"
+  ],
+  [
+   "Prediction agent",
+   "Trends and early warnings",
+   {
+    "$fn": "a_predict"
+   },
+   "predict|forecast|capacity|storage|future|risk|everything|all"
+  ],
+  [
+   "Knowledge agent",
+   "What solved earlier incidents",
+   {
+    "$fn": "a_knowledge"
+   },
+   "history|before|previous|knowledge|everything|all"
+  ]
+ ],
+ "LANGS": {
+  "en": "English",
+  "hi": "Hindi",
+  "es": "Spanish",
+  "fr": "French",
+  "de": "German",
+  "ar": "Arabic",
+  "zh": "Chinese",
+  "ja": "Japanese",
+  "pt": "Portuguese",
+  "ru": "Russian",
+  "bn": "Bengali",
+  "ur": "Urdu",
+  "ta": "Tamil",
+  "te": "Telugu",
+  "mr": "Marathi",
+  "gu": "Gujarati",
+  "pa": "Punjabi",
+  "ko": "Korean",
+  "it": "Italian",
+  "tr": "Turkish",
+  "id": "Indonesian",
+  "ne": "Nepali"
+ }
+}

@@ -1,0 +1,52 @@
+[package]
+name = "avt"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+aes = "0.9.4"
+aes-gcm = "0.11.1"
+base64 = "0.23.1"
+cbc = { version = "0.2.1", features = ["alloc", "block-padding"] }
+chrono = "0.4.46"
+csv = "1.4.0"
+dns-lookup = "4.0.2"
+encoding_rs = "0.8.44"
+fancy-regex = "0.22.0"
+flate2 = "1.1.11"
+getrandom = "0.4.4"
+hmac = "0.13.0"
+indexmap = { version = "2.15.0", features = ["serde"] }
+md-5 = "0.11.0"
+memmap2 = "0.9.12"
+parking_lot = "0.13.0"
+pbkdf2 = "0.13.0"
+regex = "1.13.2"
+roxmltree = "0.21.3"
+rusqlite = { version = "0.44.0", features = ["bundled", "backup"] }
+rustls = "0.23.49"
+scrypt = "0.12.0"
+serde_json = { version = "1.0.157", features = ["preserve_order", "float_roundtrip"] }
+sha1 = "0.11.0"
+sha2 = "0.11.3"
+sysinfo = "0.40.5"
+tar = "0.4.47"
+unicode-normalization = "0.1.26"
+ureq = "3.6.0"
+webpki-roots = "1.0.12"
+zip = { version = "9.10.1", default-features = false, features = ["deflate"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2.192"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61.2", features = ["Win32_Globalization", "Win32_Storage_FileSystem", "Win32_System_Console", "Win32_System_Diagnostics_ToolHelp", "Win32_System_Threading", "Win32_UI_Shell"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+
+# the password hashing in the tests is very slow without this
+[profile.dev.package."*"]
+opt-level = 2

@@ -1,0 +1,934 @@
+{
+ "F": {
+  "$fn": "<lambda>"
+ },
+ "TLS": [
+  {
+   "k": "verify_tls",
+   "label": "Check the server's TLS certificate",
+   "type": "checkbox",
+   "help": "Leave on. Turn off only for a lab server with a self-signed certificate.",
+   "default": true
+  },
+  {
+   "k": "ca_file",
+   "label": "CA certificate file (optional)",
+   "type": "text",
+   "help": "Path on this computer to the PEM file of your own certificate authority."
+  }
+ ],
+ "KINDS": {
+  "suricata": {
+   "name": "Suricata",
+   "cat": "Network detection",
+   "logo": "IDS",
+   "what": "Intrusion-detection alerts plus DNS, HTTP, TLS and anomaly events from Suricata's EVE JSON output.",
+   "fields": [
+    {
+     "k": "mode",
+     "label": "How AVT gets the events",
+     "type": "select",
+     "help": "File: AVT reads eve.json on this computer. Push: Suricata's shipper (Filebeat, Fluent Bit, Vector) posts events to AVT.",
+     "options": [
+      [
+       "file",
+       "Read eve.json on this computer"
+      ],
+      [
+       "push",
+       "Receive events over HTTPS (push)"
+      ]
+     ],
+     "default": "file"
+    },
+    {
+     "k": "path",
+     "label": "Path to eve.json",
+     "type": "text",
+     "help": "For example /var/log/suricata/eve.json or C:\\Program Files\\Suricata\\log\\eve.json",
+     "show_if": "mode=file"
+    },
+    {
+     "k": "min_severity",
+     "label": "Open an incident from alert severity",
+     "type": "select",
+     "help": "Suricata severity 1 is the most serious.",
+     "options": [
+      [
+       "1",
+       "1 only"
+      ],
+      [
+       "2",
+       "1 and 2"
+      ],
+      [
+       "3",
+       "1, 2 and 3"
+      ]
+     ],
+     "default": "2"
+    }
+   ]
+  },
+  "zeek": {
+   "name": "Zeek",
+   "cat": "Network detection",
+   "logo": "NSM",
+   "what": "Connection, DNS, HTTP, TLS and notice logs. Notices become incidents; the rest enriches devices and investigations.",
+   "fields": [
+    {
+     "k": "path",
+     "label": "Folder with Zeek's current logs",
+     "type": "text",
+     "help": "For example /opt/zeek/logs/current. JSON logs and Zeek's default tab-separated logs both work."
+    },
+    {
+     "k": "notices",
+     "label": "Open an incident for every notice",
+     "type": "checkbox",
+     "help": "Zeek notices (scans, certificate problems, policy hits) become incidents.",
+     "default": true
+    }
+   ]
+  },
+  "wazuh": {
+   "name": "Wazuh",
+   "cat": "Endpoint and SIEM",
+   "logo": "XDR",
+   "what": "Agents and their status from the Wazuh server API; alerts and vulnerabilities from the Wazuh indexer.",
+   "fields": [
+    {
+     "k": "api_url",
+     "label": "Wazuh server API address",
+     "type": "text",
+     "help": "For example https://wazuh.example.local:55000"
+    },
+    {
+     "k": "api_user",
+     "label": "API user",
+     "type": "text",
+     "help": "A read-only API user is enough."
+    },
+    {
+     "k": "api_password",
+     "label": "API password",
+     "type": "password",
+     "help": "",
+     "secret": true
+    },
+    {
+     "k": "idx_url",
+     "label": "Wazuh indexer address (optional, for alerts)",
+     "type": "text",
+     "help": "For example https://wazuh.example.local:9200"
+    },
+    {
+     "k": "idx_user",
+     "label": "Indexer user",
+     "type": "text",
+     "help": ""
+    },
+    {
+     "k": "idx_password",
+     "label": "Indexer password",
+     "type": "password",
+     "help": "",
+     "secret": true
+    },
+    {
+     "k": "min_level",
+     "label": "Open an incident from rule level",
+     "type": "number",
+     "help": "Wazuh levels go from 0 to 15. 10 and above are serious.",
+     "default": 10
+    },
+    {
+     "k": "verify_tls",
+     "label": "Check the server's TLS certificate",
+     "type": "checkbox",
+     "help": "Leave on. Turn off only for a lab server with a self-signed certificate.",
+     "default": true
+    },
+    {
+     "k": "ca_file",
+     "label": "CA certificate file (optional)",
+     "type": "text",
+     "help": "Path on this computer to the PEM file of your own certificate authority."
+    }
+   ]
+  },
+  "misp": {
+   "name": "MISP",
+   "cat": "Threat intelligence",
+   "logo": "CTI",
+   "what": "Indicators (IP addresses, domains, URLs, hashes) from your MISP instance, matched against what AVT sees.",
+   "fields": [
+    {
+     "k": "url",
+     "label": "MISP address",
+     "type": "text",
+     "help": "For example https://misp.example.local"
+    },
+    {
+     "k": "key",
+     "label": "Automation key",
+     "type": "password",
+     "help": "In MISP: your profile, Auth keys. A read-only key is enough.",
+     "secret": true
+    },
+    {
+     "k": "days",
+     "label": "Fetch indicators from the last N days",
+     "type": "number",
+     "help": "",
+     "default": 30
+    },
+    {
+     "k": "every_h",
+     "label": "Fetch again every N hours",
+     "type": "number",
+     "help": "",
+     "default": 6
+    },
+    {
+     "k": "verify_tls",
+     "label": "Check the server's TLS certificate",
+     "type": "checkbox",
+     "help": "Leave on. Turn off only for a lab server with a self-signed certificate.",
+     "default": true
+    },
+    {
+     "k": "ca_file",
+     "label": "CA certificate file (optional)",
+     "type": "text",
+     "help": "Path on this computer to the PEM file of your own certificate authority."
+    }
+   ]
+  },
+  "osquery": {
+   "name": "osquery",
+   "cat": "Endpoint and SIEM",
+   "logo": "EDR",
+   "what": "Scheduled query results from osquery's results log: host changes, new software, listening ports.",
+   "fields": [
+    {
+     "k": "path",
+     "label": "Path to osqueryd.results.log",
+     "type": "text",
+     "help": "For example /var/log/osquery/osqueryd.results.log"
+    },
+    {
+     "k": "alert_queries",
+     "label": "Query names that should open an incident",
+     "type": "text",
+     "help": "Comma separated, for example: unexpected_listening_ports, new_admin_user"
+    }
+   ]
+  },
+  "webhook": {
+   "name": "JSON webhook",
+   "cat": "Log intake",
+   "logo": "API",
+   "what": "Any system that can send JSON over HTTPS: a SIEM rule, a firewall, a script. AVT maps common fields (time, severity, title, source and destination address).",
+   "fields": [
+    {
+     "k": "min_sev",
+     "label": "Open an incident from severity",
+     "type": "select",
+     "help": "",
+     "options": [
+      [
+       "critical",
+       "critical"
+      ],
+      [
+       "high",
+       "high and above"
+      ],
+      [
+       "medium",
+       "medium and above"
+      ]
+     ],
+     "default": "high"
+    }
+   ]
+  },
+  "rest": {
+   "name": "Any REST API",
+   "cat": "Universal",
+   "logo": "REST",
+   "what": "Pulls records from any JSON API on a schedule and maps their fields. Works with Microsoft Defender, Microsoft Graph Security, Elastic, OpenSearch, Okta, CrowdSec and more.",
+   "fields": [
+    {
+     "k": "url",
+     "label": "Records address",
+     "type": "text",
+     "help": "The full address that returns the records. {since} is replaced by the time of the newest record AVT already has (ISO 8601)."
+    },
+    {
+     "k": "method",
+     "label": "Method",
+     "type": "select",
+     "help": "",
+     "options": [
+      [
+       "GET",
+       "GET"
+      ],
+      [
+       "POST",
+       "POST"
+      ]
+     ],
+     "default": "GET"
+    },
+    {
+     "k": "body_type",
+     "label": "Body format",
+     "type": "select",
+     "help": "",
+     "options": [
+      [
+       "json",
+       "JSON"
+      ],
+      [
+       "form",
+       "Form fields (a=1&b=2), for Splunk"
+      ]
+     ],
+     "default": "json",
+     "show_if": "method=POST"
+    },
+    {
+     "k": "body",
+     "label": "Request body (POST only)",
+     "type": "textarea",
+     "help": "{since} works here too.",
+     "show_if": "method=POST"
+    },
+    {
+     "k": "auth",
+     "label": "Sign-in",
+     "type": "select",
+     "help": "",
+     "options": [
+      [
+       "none",
+       "None"
+      ],
+      [
+       "bearer",
+       "Bearer token"
+      ],
+      [
+       "header",
+       "Key in a header"
+      ],
+      [
+       "basic",
+       "User name and password"
+      ],
+      [
+       "oauth2",
+       "OAuth 2.0 client credentials"
+      ]
+     ],
+     "default": "bearer"
+    },
+    {
+     "k": "header_name",
+     "label": "Header name",
+     "type": "text",
+     "help": "For example X-Api-Key, or Authorization with a value like 'SSWS ...' or 'ApiKey ...'.",
+     "show_if": "auth=header"
+    },
+    {
+     "k": "user",
+     "label": "User name or client ID",
+     "type": "text",
+     "help": "",
+     "show_if": "auth=basic|oauth2"
+    },
+    {
+     "k": "secret",
+     "label": "Token, key, password or client secret",
+     "type": "password",
+     "help": "",
+     "secret": true
+    },
+    {
+     "k": "token_url",
+     "label": "Token address (OAuth 2.0)",
+     "type": "text",
+     "help": "For Microsoft: https://login.microsoftonline.com/<tenant id>/oauth2/v2.0/token",
+     "show_if": "auth=oauth2"
+    },
+    {
+     "k": "scope",
+     "label": "Scope (OAuth 2.0)",
+     "type": "text",
+     "help": "For example https://graph.microsoft.com/.default",
+     "show_if": "auth=oauth2"
+    },
+    {
+     "k": "records",
+     "label": "Where the records are",
+     "type": "text",
+     "help": "Dot path to the list, for example value or hits.hits. Empty = the answer itself is the list."
+    },
+    {
+     "k": "f_time",
+     "label": "Field: time",
+     "type": "text",
+     "help": "Dot path, for example createdDateTime or _source.@timestamp. Empty = now."
+    },
+    {
+     "k": "f_sev",
+     "label": "Field: severity",
+     "type": "text",
+     "help": "For example severity. Words (low, high, critical, warning, error) and numbers (1-10) are understood."
+    },
+    {
+     "k": "f_title",
+     "label": "Field: title",
+     "type": "text",
+     "help": "For example title or rule.name"
+    },
+    {
+     "k": "f_src",
+     "label": "Field: source address",
+     "type": "text",
+     "help": "For example src_ip or source.ip"
+    },
+    {
+     "k": "f_dst",
+     "label": "Field: destination address",
+     "type": "text",
+     "help": "For example dst_ip or destination.ip"
+    },
+    {
+     "k": "f_host",
+     "label": "Field: host name",
+     "type": "text",
+     "help": "For example computerDnsName"
+    },
+    {
+     "k": "f_msg",
+     "label": "Field: message",
+     "type": "text",
+     "help": "For example description"
+    },
+    {
+     "k": "f_id",
+     "label": "Field: unique id",
+     "type": "text",
+     "help": "Used to skip records AVT already has. For example id."
+    },
+    {
+     "k": "min_sev",
+     "label": "Open an incident from severity",
+     "type": "select",
+     "help": "",
+     "options": [
+      [
+       "critical",
+       "critical"
+      ],
+      [
+       "high",
+       "high and above"
+      ],
+      [
+       "medium",
+       "medium and above"
+      ],
+      [
+       "never",
+       "never (events only)"
+      ]
+     ],
+     "default": "high"
+    },
+    {
+     "k": "every_s",
+     "label": "Fetch every N seconds",
+     "type": "number",
+     "help": "",
+     "default": 300
+    },
+    {
+     "k": "verify_tls",
+     "label": "Check the server's TLS certificate",
+     "type": "checkbox",
+     "help": "Leave on. Turn off only for a lab server with a self-signed certificate.",
+     "default": true
+    },
+    {
+     "k": "ca_file",
+     "label": "CA certificate file (optional)",
+     "type": "text",
+     "help": "Path on this computer to the PEM file of your own certificate authority."
+    }
+   ]
+  },
+  "syslog": {
+   "name": "Syslog receiver",
+   "cat": "Universal",
+   "logo": "SYS",
+   "what": "Receives syslog from firewalls, routers and switches on its own UDP port. Understands CEF, LEEF, key=value (FortiGate, Sophos), pfSense / OPNsense filterlog and plain syslog.",
+   "fields": [
+    {
+     "k": "port",
+     "label": "UDP port",
+     "type": "number",
+     "help": "Between 1024 and 65535, not used by anything else. Point the device's remote syslog at this computer and port.",
+     "default": 5515
+    },
+    {
+     "k": "senders",
+     "label": "Accepted senders",
+     "type": "text",
+     "help": "Comma separated addresses or networks, for example 192.168.1.1, 10.0.0.0/24. Messages from anyone else are dropped."
+    },
+    {
+     "k": "format",
+     "label": "Message format",
+     "type": "select",
+     "help": "",
+     "options": [
+      [
+       "auto",
+       "Detect automatically"
+      ],
+      [
+       "cef",
+       "CEF (ArcSight)"
+      ],
+      [
+       "leef",
+       "LEEF (QRadar)"
+      ],
+      [
+       "kv",
+       "key=value (FortiGate, Sophos)"
+      ],
+      [
+       "pfsense",
+       "pfSense / OPNsense filterlog"
+      ],
+      [
+       "syslog",
+       "Plain syslog"
+      ]
+     ],
+     "default": "auto"
+    },
+    {
+     "k": "min_sev",
+     "label": "Open an incident from severity",
+     "type": "select",
+     "help": "",
+     "options": [
+      [
+       "critical",
+       "critical"
+      ],
+      [
+       "high",
+       "high and above"
+      ],
+      [
+       "medium",
+       "medium and above"
+      ],
+      [
+       "never",
+       "never (events only)"
+      ]
+     ],
+     "default": "high"
+    }
+   ]
+  },
+  "logfile": {
+   "name": "Any log file",
+   "cat": "Universal",
+   "logo": "LOG",
+   "what": "Follows any log file on this computer: JSON lines with field mapping, or text lines matched by a regular expression with named groups.",
+   "fields": [
+    {
+     "k": "path",
+     "label": "Path to the log file",
+     "type": "text",
+     "help": "The full path, for example /var/log/myapp/security.log"
+    },
+    {
+     "k": "format",
+     "label": "Line format",
+     "type": "select",
+     "help": "",
+     "options": [
+      [
+       "json",
+       "JSON lines"
+      ],
+      [
+       "regex",
+       "Text, regular expression"
+      ]
+     ],
+     "default": "json"
+    },
+    {
+     "k": "regex",
+     "label": "Regular expression (text lines)",
+     "type": "text",
+     "help": "Named groups: time, sev, title, src, dst, host, msg. Example: (?P<time>\\S+ \\S+) (?P<sev>\\w+) (?P<src>[\\d.]+) (?P<msg>.*)",
+     "show_if": "format=regex"
+    },
+    {
+     "k": "f_time",
+     "label": "Field: time",
+     "type": "text",
+     "help": "Dot path, for example createdDateTime or _source.@timestamp. Empty = now."
+    },
+    {
+     "k": "f_sev",
+     "label": "Field: severity",
+     "type": "text",
+     "help": "For example severity. Words (low, high, critical, warning, error) and numbers (1-10) are understood."
+    },
+    {
+     "k": "f_title",
+     "label": "Field: title",
+     "type": "text",
+     "help": "For example title or rule.name"
+    },
+    {
+     "k": "f_src",
+     "label": "Field: source address",
+     "type": "text",
+     "help": "For example src_ip or source.ip"
+    },
+    {
+     "k": "f_dst",
+     "label": "Field: destination address",
+     "type": "text",
+     "help": "For example dst_ip or destination.ip"
+    },
+    {
+     "k": "f_host",
+     "label": "Field: host name",
+     "type": "text",
+     "help": "For example computerDnsName"
+    },
+    {
+     "k": "f_msg",
+     "label": "Field: message",
+     "type": "text",
+     "help": "For example description"
+    },
+    {
+     "k": "min_sev",
+     "label": "Open an incident from severity",
+     "type": "select",
+     "help": "",
+     "options": [
+      [
+       "critical",
+       "critical"
+      ],
+      [
+       "high",
+       "high and above"
+      ],
+      [
+       "medium",
+       "medium and above"
+      ],
+      [
+       "never",
+       "never (events only)"
+      ]
+     ],
+     "default": "high"
+    }
+   ]
+  },
+  "winlog": {
+   "name": "Windows events",
+   "cat": "Endpoint and SIEM",
+   "logo": "WIN",
+   "what": "Windows Security, System, PowerShell and Sysmon events from Winlogbeat, NXLog or Wazuh, checked by AVT's Windows detection pack.",
+   "fields": [
+    {
+     "k": "mode",
+     "label": "How events arrive",
+     "type": "select",
+     "help": "",
+     "options": [
+      [
+       "push",
+       "Pushed to AVT over HTTPS (Winlogbeat, NXLog, Fluent Bit)"
+      ],
+      [
+       "file",
+       "JSON-lines file on this computer"
+      ]
+     ],
+     "default": "push"
+    },
+    {
+     "k": "path",
+     "label": "Path to the JSON-lines file",
+     "type": "text",
+     "help": "For example C:\\ProgramData\\winlogbeat\\events.ndjson",
+     "show_if": "mode=file"
+    }
+   ]
+  },
+  "aws_cloudtrail": {
+   "name": "AWS CloudTrail",
+   "cat": "Cloud",
+   "logo": "AWS",
+   "what": "Management events of an AWS account: sign-ins, IAM, logging, S3, security groups and KMS.",
+   "fields": [
+    {
+     "k": "region",
+     "label": "Region",
+     "type": "text",
+     "help": "For example us-east-1. CloudTrail is read per region; global IAM and sign-in events are in us-east-1."
+    },
+    {
+     "k": "access_key_id",
+     "label": "Access key ID",
+     "type": "text",
+     "help": "A read-only IAM user or role with cloudtrail:LookupEvents."
+    },
+    {
+     "k": "secret_access_key",
+     "label": "Secret access key",
+     "type": "password",
+     "help": "",
+     "secret": true
+    },
+    {
+     "k": "session_token",
+     "label": "Session token (temporary credentials only)",
+     "type": "password",
+     "help": "",
+     "secret": true
+    },
+    {
+     "k": "min_sev",
+     "label": "Open an incident from severity",
+     "type": "select",
+     "help": "",
+     "options": [
+      [
+       "critical",
+       "critical"
+      ],
+      [
+       "high",
+       "high and above"
+      ],
+      [
+       "medium",
+       "medium and above"
+      ],
+      [
+       "never",
+       "never (events only)"
+      ]
+     ],
+     "default": "high"
+    },
+    {
+     "k": "every_s",
+     "label": "Fetch every N seconds",
+     "type": "number",
+     "help": "",
+     "default": 300
+    }
+   ]
+  },
+  "azure_activity": {
+   "name": "Azure Activity Log",
+   "cat": "Cloud",
+   "logo": "AZ",
+   "what": "Control-plane activity of an Azure subscription: role assignments, network rules, storage, Key Vault, logging.",
+   "fields": [
+    {
+     "k": "tenant",
+     "label": "Tenant ID",
+     "type": "text",
+     "help": ""
+    },
+    {
+     "k": "client_id",
+     "label": "Client (application) ID",
+     "type": "text",
+     "help": "An app registration with the Reader role on the subscription."
+    },
+    {
+     "k": "client_secret",
+     "label": "Client secret",
+     "type": "password",
+     "help": "",
+     "secret": true
+    },
+    {
+     "k": "subscription",
+     "label": "Subscription ID",
+     "type": "text",
+     "help": ""
+    },
+    {
+     "k": "min_sev",
+     "label": "Open an incident from severity",
+     "type": "select",
+     "help": "",
+     "options": [
+      [
+       "critical",
+       "critical"
+      ],
+      [
+       "high",
+       "high and above"
+      ],
+      [
+       "medium",
+       "medium and above"
+      ],
+      [
+       "never",
+       "never (events only)"
+      ]
+     ],
+     "default": "high"
+    },
+    {
+     "k": "every_s",
+     "label": "Fetch every N seconds",
+     "type": "number",
+     "help": "",
+     "default": 300
+    }
+   ]
+  }
+ },
+ "PUSH_KINDS": [
+  "webhook"
+ ],
+ "FILE_KINDS": [
+  "osquery",
+  "suricata",
+  "zeek"
+ ],
+ "PATH_KINDS": [
+  "logfile",
+  "osquery",
+  "suricata",
+  "winlog",
+  "zeek"
+ ],
+ "SYNCERS": {
+  "rest": {
+   "$fn": "sync_rest"
+  },
+  "syslog": {
+   "$fn": "sync_syslog"
+  },
+  "logfile": {
+   "$fn": "sync_logfile"
+  },
+  "winlog": {
+   "$fn": "_sync"
+  },
+  "aws_cloudtrail": {
+   "$fn": "sync_aws"
+  },
+  "azure_activity": {
+   "$fn": "sync_az"
+  }
+ },
+ "PUSH_PARSERS": {
+  "winlog": {
+   "$fn": "<lambda>"
+  }
+ },
+ "EVERY": {
+  "suricata": 5,
+  "zeek": 5,
+  "osquery": 5,
+  "wazuh": 60,
+  "misp": 3600,
+  "webhook": 0,
+  "rest": 300,
+  "syslog": 2,
+  "logfile": 5,
+  "winlog": 5,
+  "aws_cloudtrail": 300,
+  "azure_activity": 300
+ },
+ "SEV": [
+  "low",
+  "medium",
+  "high",
+  "critical"
+ ],
+ "MAX_READ": 2000000,
+ "MAX_LINE": 65536,
+ "ZEEK": [
+  "conn",
+  "dns",
+  "http",
+  "ssl",
+  "notice",
+  "weird"
+ ],
+ "MISP_TYPES": [
+  "ip-dst",
+  "ip-src",
+  "domain",
+  "hostname",
+  "url",
+  "md5",
+  "sha1",
+  "sha256"
+ ],
+ "TESTS": {
+  "suricata": null,
+  "zeek": null,
+  "osquery": null,
+  "wazuh": {
+   "$fn": "_test_wazuh"
+  },
+  "misp": {
+   "$fn": "_test_misp"
+  },
+  "rest": {
+   "$fn": "test_rest"
+  },
+  "syslog": {
+   "$fn": "test_syslog"
+  },
+  "logfile": {
+   "$fn": "test_logfile"
+  },
+  "winlog": {
+   "$fn": "_test"
+  },
+  "aws_cloudtrail": {
+   "$fn": "test_aws"
+  },
+  "azure_activity": {
+   "$fn": "test_az"
+  }
+ }
+}

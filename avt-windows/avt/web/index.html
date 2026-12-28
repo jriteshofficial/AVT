@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="future">
+<head>
+<script src="js/00-boot.js?v=5.10.0"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AVT</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050914'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%233df2e0' stroke-width='3' stroke-dasharray='30 10'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23c08bff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/00-base.css?v=5.10.0">
+</head>
+<body>
+<div id="toasts"></div>
+<div id="guard"><div class="p"><h1>AVT is not running yet</h1><p>This page was opened as a file, so its buttons cannot work. Start AVT first: double-click <b>start.bat</b> (Windows) or run <b>sh start.sh</b>, then open <b>http://localhost:8080</b> in your browser.</p></div></div>
+<div id="av"><div id="avb"><b><span id="avn">Maya</span><button class="sm" data-act="avClose">close</button></b><div id="avt"></div><div class="row"><input id="avq" placeholder="Ask about the network"><button class="sm ai" data-act="avAsk">Send</button><button class="sm" data-act="mic" id="micb2">Mic</button></div></div><div id="avi" title="Drag me anywhere. Click to talk. Double-click to let me fly again."></div><div id="fx"></div></div>
+
+<div id="wiz"><div class="p">
+ <h1>Welcome to AVT</h1><p class="mu">Security operations for any organisation, from a hospital or a factory to an office or a home lab. Name yours, pick its sector and choose what AVT may do on this computer. Everything can be changed later in Settings.</p>
+ <label class="fl" for="w_org">Organisation name</label><input id="w_org" placeholder="e.g. Acme Corp">
+ <label class="fl" for="w_sector">Sector</label><select id="w_sector"></select><p class="mu" id="w_secH"></p>
+ <h2 style="margin-top:1rem">Permissions</h2><div id="w_perms"></div>
+ <label class="ck"><input type="checkbox" id="w_demo"><span>Also load sample data<small>Sample devices, Wi-Fi users and simulated traffic for trying things out. Leave it off to see only real data from your network.</small></span></label>
+ <div class="row"><button class="go" data-act="wizDone">Start AVT</button></div></div></div>
+
+<div id="app">
+<aside>
+ <div class="brand"><span id="logoBox"><span class="mk">AVT</span></span><div><b id="orgName">Your University</b><span>AVT network guardian</span></div></div>
+ <nav id="nav"></nav>
+ <div class="foot">AVT <span id="ver"></span><br>AI engine: <span id="eng">...</span><br>AI actions: <span id="apl">off</span></div>
+</aside>
+<main>
+<div id="wireBox">
+ <div><div id="clock">--:--:--</div><div id="date"></div><div id="wx"></div></div>
+ <div><canvas id="wire" aria-label="Live activity over the last 90 seconds"></canvas><div class="lg"><span><i style="background:var(--calm)"></i>Wi-Fi joins and leaves</span><span><i style="background:var(--mu)"></i>Logs</span><span><i style="background:var(--ai)"></i>Blocked websites</span><span><i style="background:var(--bad)"></i>Alerts</span></div></div>
+ <div><div id="mood" data-act="situation" role="button" tabindex="0" title="Show where it is happening and how to fix it"><span id="moodT">Calm</span><small id="moodS">Nothing needs you right now</small></div><div id="badges" class="qk" style="margin-bottom:.3rem"></div><div class="qk"><button class="sm" data-act="modeBtn" id="modeb">Admin</button><button class="sm go" data-act="heal">Heal system</button><button class="sm" data-act="mic" id="micb">Mic</button><button class="sm" data-act="voice" id="vbtn">Voice</button><button class="sm" data-act="theme" id="thb">Night</button></div></div>
+</div>
+
+<section class="v on" id="v-cc">
+ <div class="ccg">
+  <div class="p"><h2>Core status</h2><div id="ccst"></div></div>
+  <div class="p ccc"><div id="core"></div><div id="coreN"></div><div id="coreS" class="mu"></div>
+   <div class="row"><input id="ccq" placeholder="Ask or command. Or investigate: why is the library Wi-Fi slow?" style="flex:1" aria-label="Command"><button class="go" data-act="ccSend">Send</button><button class="ai" data-act="ccInv">Investigate</button><button data-act="mic" id="micb4">Mic</button></div>
+   <div class="chips" id="ccqk" style="justify-content:center"></div></div>
+  <div class="p ccf"><h2>Intelligence feed <small>live</small></h2><div id="ccfeed" class="feed"></div></div>
+ </div>
+ <div id="ccprops"></div>
+ <div class="p" id="invP" style="display:none"><h2>Investigation <small id="invN"></small></h2><div id="invR"></div></div>
+ <div class="p"><h2>Agents <small id="agN"></small></h2><div id="agG" class="agg"></div></div>
+ <div class="g gh"><div class="p"><h2>System monitor</h2><div id="rings" class="rings"></div></div><div class="p"><h2>Connections</h2><div id="ccconn"></div></div></div>
+</section>
+<section class="v" id="v-live">
+ <div id="props"></div>
+ <div class="now"><div id="hud"><svg viewBox="0 0 100 100" width="74" height="74" aria-hidden="true"><circle class="rot" cx="50" cy="50" r="45" fill="none" stroke="var(--calm)" stroke-width="1.5" stroke-dasharray="3 7"/><circle cx="50" cy="50" r="36" fill="none" stroke="var(--s2)" stroke-width="7"/><circle id="hudA" cx="50" cy="50" r="36" fill="none" stroke="var(--ok)" stroke-width="7" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="226" transform="rotate(-90 50 50)" style="transition:stroke-dashoffset 1s"/><text id="hudT" x="50" y="58" text-anchor="middle" font-size="24" fill="var(--tx)">0</text></svg><span>threat<br>level</span></div><div><b id="k1">0</b><span>devices online</span></div><div><b id="k7">0</b><span>Wi-Fi users online</span></div><div><b id="k8">0</b><span>Wi-Fi data today</span></div><div><b id="k2">0</b><span>open incidents</span></div><div><b id="k5">0</b><span>isolated</span></div><div><b id="k4">0</b><span>events per second</span></div></div>
+ <div class="g g2">
+  <div>
+   <div class="p"><h2>Zones <small id="focusTxt"></small></h2><div id="map"></div><div id="ainfo" class="mu" style="margin-top:.7rem">Select a device dot to see its details.</div></div>
+   <div class="g gh">
+    <div class="p"><h2>This computer</h2><div class="mu">Processor <b id="u_cpu">-</b></div><div class="meter"><i id="m_cpu"></i></div><div class="mu">Memory <b id="u_mem">-</b></div><div class="meter"><i id="m_mem"></i></div><div class="mu">Disk <b id="u_disk">-</b></div><div class="meter"><i id="m_disk"></i></div><div class="mu">Network down <b id="u_rx">-</b>, up <b id="u_tx">-</b></div></div>
+    <div class="p" id="drillP"><h2>Practice drill <small>simulated, safe</small></h2><p class="mu">A fire drill for the network: it plays a pretend attack so you can practise spotting and stopping it. Nothing real is attacked. Shown only while demo data is on.</p><select id="sc" aria-label="Drill"></select><select id="tg" style="margin-top:.4rem" aria-label="Target"></select><select id="spd" style="margin-top:.4rem" aria-label="Speed"><option value="normal">Normal speed</option><option value="slow">Slow, to follow along</option><option value="fast">Fast, to test reactions</option></select><div class="row"><button class="dn" data-act="sim">Launch drill</button><button data-act="traffic" id="tr">Demo traffic</button></div><div id="drl" class="mu"></div></div>
+   </div>
+   <div class="p"><h2>Incidents</h2><div id="lat"></div></div>
+  </div>
+  <div class="p"><h2>Happening now <small>scroll for earlier</small></h2><div id="feed" class="feed"></div></div>
+ </div>
+</section>
+
+<section class="v" id="v-inc"><div class="g gi"><div id="il"></div><div class="p" id="idet"><span class="mu">Select an incident.</span></div></div></section>
+
+<section class="v" id="v-dev">
+ <div class="p"><h2>Find devices on this network <small id="discTxt"></small></h2><div class="row"><button class="go" data-act="scan">Scan now</button><button data-act="deep">Deep scan</button><span class="mu">New devices found after the first scan raise an alert.</span></div></div>
+ <div class="p"><h2 id="formT">Add a device</h2>
+  <div class="g f"><input id="a_name" placeholder="Name"><select id="a_type" aria-label="Type"></select><input id="a_building" placeholder="Building"><input id="a_room" placeholder="Room"><input id="a_dept" placeholder="Zone (department, site or subnet)"><input id="a_ip" placeholder="IP address"><input id="a_owner" placeholder="Owner"><select id="a_crit" aria-label="Importance"><option>low</option><option selected>medium</option><option>high</option><option>critical</option></select><button class="go" data-act="saveDev" id="a_btn">Add device</button><button data-act="cancelDev">Clear</button></div>
+  <details style="margin-top:.5rem"><summary class="mu">Import many devices from CSV</summary><textarea id="csv" rows="3" placeholder="name,type,building,room,dept,ip,owner,criticality"></textarea><div class="row"><button data-act="csv">Import CSV</button></div></details></div>
+ <div class="p"><h2>All devices <small id="acount"></small></h2><input id="df" placeholder="Filter devices"><div class="scroll"><table><thead><tr><th>Name</th><th>Type</th><th>Where</th><th>Address</th><th>Health</th><th>Activity</th><th>Status</th><th>Internet</th><th></th></tr></thead><tbody id="at"></tbody></table></div></div>
+</section>
+
+<section class="v" id="v-wifi">
+ <div class="now"><div><b id="wf1">0</b><span>users online</span></div><div><b id="wf2">0</b><span>data today</span></div><div><b id="wf3">0</b><span>data all time</span></div><div><b id="wf4">0</b><span>users blocked</span></div></div>
+ <div class="p" id="uform" style="display:none"><h2 id="uT">Edit user</h2><div class="g f"><input id="u_name" placeholder="Full name"><input id="u_dept" placeholder="Zone (department, site or subnet)"><input id="u_note" placeholder="Note"><button class="go" data-act="saveUser">Save user</button><button data-act="cancelUser">Cancel</button></div></div>
+ <div class="p"><h2>Wi-Fi users <small>who is online, since when, and how much data</small></h2><input id="wfq" placeholder="Filter users"><div class="scroll"><table><thead><tr><th>User</th><th>Device</th><th>Access point</th><th>Online since</th><th>This session</th><th>Today</th><th>All time</th><th>Internet</th><th></th></tr></thead><tbody id="wt"></tbody></table></div>
+ <p class="mu">AVT learns this from your Wi-Fi controller's RADIUS accounting messages. See Connect for setup.</p></div>
+</section>
+
+<section class="v" id="v-web">
+ <div class="g gh">
+  <div class="p"><h2>Blocked websites</h2><div class="row"><input id="st_d" placeholder="Website, e.g. example.com" style="flex:2"><input id="st_n" placeholder="Reason (optional)" style="flex:2"><button class="go" data-act="siteAdd">Block website</button></div><div class="scroll"><table><tbody id="sites"></tbody></table></div></div>
+  <div class="p"><h2>Website filter <small id="dnsSt"></small></h2><label class="ck"><input type="checkbox" id="dns_on"><span>Run the AVT website filter on this computer<small>AVT answers DNS lookups. Blocked websites and blocked devices get no answer. Point your network's DNS setting (DHCP) at this computer to enforce it.</small></span></label>
+   <div class="g f"><div><label class="fl" for="dns_port">Listen on port</label><input id="dns_port" type="number"></div><div><label class="fl" for="dns_up">Forward allowed lookups to</label><input id="dns_up"></div></div><div class="row"><button class="go" data-act="dnsSave">Save filter settings</button></div>
+   <h2 style="margin-top:1rem">Block a device or user from the internet</h2><div class="row"><select id="pk" style="flex:1" aria-label="Kind"><option value="user">Wi-Fi user</option><option value="ip">IP address</option><option value="mac">MAC address</option></select><input id="pv" placeholder="name or address" style="flex:2"><button class="dn" data-act="polBlock">Block</button></div><div id="pol"></div></div>
+ </div>
+ <div class="p"><h2>Recent lookups <small>newest first</small></h2><div id="dnsl" class="feed" style="height:16rem"></div></div>
+</section>
+
+<section class="v" id="v-log"><div class="p"><h2>Live logs <small id="lcount"></small></h2><div class="row"><input id="lf" placeholder="Filter by device, source or text" style="flex:1"><button data-act="pause" id="pbtn">Pause</button><input type="date" id="ld" style="width:auto" aria-label="Day"><button data-act="logDay">Show that day</button><button data-act="logLive">Back to live</button></div><div id="log"></div></div></section>
+
+<section class="v" id="v-for">
+ <div class="g gh">
+  <div class="p"><h2>Attack cases</h2><div id="cases"></div></div>
+  <div class="p"><h2>Where did an address come from</h2><div class="row"><input id="ipq" placeholder="IP address" style="flex:1"><button class="go" data-act="intel">Look up</button></div><div id="ipr" class="mu">Shows whether the address is internal or public, its reverse name, and, if you allowed online lookups, country, provider and VPN or proxy flags.</div></div>
+ </div>
+ <div class="p"><h2>What changed on disk <small id="fimTxt"></small></h2><div class="row"><input id="wpath" placeholder="Folder to watch, e.g. C:\inetpub\wwwroot" style="flex:1"><button class="go" data-act="watchAdd">Watch folder</button><button data-act="fimScan">Check now</button></div><div id="wlist"></div><div id="fev"></div></div>
+</section>
+
+<section class="v" id="v-ask"><div class="p"><h2><span>Ask <span id="askN">Maya</span></span><small id="aieng"></small></h2>
+ <select id="ctx" aria-label="Topic"></select><div class="chips" id="chips"></div><div id="chat"></div>
+ <div class="row"><input id="q" placeholder="Try: what happened last night?" style="flex:1"><button class="go" data-act="ask">Send</button><button data-act="mic" id="micb3">Mic</button></div></div></section>
+
+<section class="v" id="v-cmd"><div class="p"><h2>Console <small>type a command, AVT answers</small></h2><div id="term">Type <span class="c">help</span> to see every command.
+</div><div class="chips" id="cchips"></div><div class="row"><input id="ci" placeholder="e.g. status" style="flex:1" autocomplete="off"><button class="go" data-act="cmd">Run</button></div></div></section>
+
+<section class="v" id="v-health">
+ <div class="g gh">
+  <div class="p"><h2>AVT server <small id="upt"></small></h2><div id="svc"></div><div class="row"><button class="go" data-act="heal">Heal system</button><button data-act="health">Run full self-check</button></div><div id="hl"></div></div>
+  <div class="p"><h2>This computer's network</h2><div id="netx" class="mu">Loading...</div></div>
+ </div>
+ <div class="p"><h2>Zone health</h2><div id="depts" class="g" style="grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));gap:.6rem"></div></div>
+ <div class="p"><h2>Device health <small>worst first</small></h2><div class="scroll" style="max-height:26rem"><table><thead><tr><th>Device</th><th>Zone</th><th>Status</th><th>Health</th><th>Why</th></tr></thead><tbody id="dh"></tbody></table></div></div>
+</section>
+
+<section class="v" id="v-con"><div class="p"><h2>Connect your network to AVT</h2><div id="conx"></div></div></section>
+
+<section class="v" id="v-set">
+ <div class="g gh">
+  <div class="p"><h2>Name and look</h2><label class="fl" for="s_org">Organisation name</label><input id="s_org"><label class="fl" for="s_acc">Accent colour</label><input id="s_acc" type="color"><label class="fl" for="s_logo">Logo (PNG, JPEG or WebP, under 350 KB)</label><input id="s_logo" type="file" accept="image/png,image/jpeg,image/webp"><div class="row"><button class="go" data-act="saveBrand">Save name and look</button><button data-act="rmLogo">Remove logo</button></div>
+   <h2 style="margin-top:1rem">Screen comfort</h2><label class="fl" for="s_theme">Theme</label><select id="s_theme"><option value="neural">Neural (dark, animated)</option><option value="nebula">Nebula (deep space, violet)</option><option value="aurora">Aurora (dark, green and teal)</option><option value="obsidian">Obsidian (dark, quiet)</option><option value="day">Day (light)</option><option value="comfort">Eye comfort (warm, low blue light)</option></select><label class="fl" for="s_scale">Text size <span id="s_scaleV"></span></label><input id="s_scale" type="range" min="85" max="130" step="5"><label class="ck"><input type="checkbox" id="s_calm"><span>Calm screen<small>Turns off moving effects.</small></span></label><div class="row"><button class="go" data-act="saveDisplay">Save screen comfort</button></div></div>
+  <div class="p"><h2>Assistant avatar</h2><label class="fl" for="s_mname">Name (say "Hello" + this name)</label><input id="s_mname"><label class="fl" for="s_avimg">Picture (PNG, JPEG, WebP or GIF, under 700 KB)</label><input id="s_avimg" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><label class="fl" for="s_motion">Movement</label><select id="s_motion"></select><label class="fl" for="s_size">Size <span id="s_sizeV"></span></label><input id="s_size" type="range" min="48" max="200" step="4"><label class="ck"><input type="checkbox" id="s_mascot"><span>Show the avatar</span></label>
+   <div class="row"><button class="go" data-act="saveAvatar">Save avatar</button><button data-act="rmAvatar">Use the built-in wizard</button><button data-act="unpin">Let it fly freely</button></div></div>
+ </div>
+ <div class="g gh">
+  <div class="p"><h2>AI connection <small id="aiSt"></small></h2><label class="fl" for="ai_pre">Quick setup (fills the fields below)</label><select id="ai_pre"><option value="">Choose a service...</option><option value="openai">OpenAI</option><option value="anthropic">Anthropic</option><option value="gemini">Google Gemini</option><option value="groq">Groq</option><option value="openrouter">OpenRouter</option><option value="ollama">Ollama on this computer</option><option value="lmstudio">LM Studio on this computer</option></select><label class="fl" for="ai_p">Provider</label><select id="ai_p"><option value="auto">Automatic (local Ollama if running, otherwise built-in answers)</option><option value="offline">Built-in answers only (no AI service)</option><option value="ollama">Ollama</option><option value="anthropic">Anthropic API</option><option value="openai">OpenAI-compatible API</option></select><label class="fl" for="ai_u">Address (leave empty for the provider's default)</label><input id="ai_u" placeholder="https://..."><label class="fl" for="ai_k">API key</label><input id="ai_k" type="text" class="secret" autocomplete="off" data-lpignore="true" data-1p-ignore spellcheck="false" placeholder="paste your key here"><div class="row"><button class="sm" data-act="aiKeyRm">Remove saved key</button><span id="ai_hint" class="mu"></span></div><label class="fl" for="ai_m">Model name</label><input id="ai_m" placeholder="provider default">
+   <div class="row"><button class="go" data-act="saveAI">Save AI connection</button><button data-act="testAI">Test connection</button></div><div id="ai_stat" class="mu"></div><p class="mu">With a cloud provider, short log excerpts leave this computer. Keys are stored only in AVT's local database.</p>
+   <h2 style="margin-top:1rem">When AI wants to act</h2><select id="s_auto" aria-label="AI action mode"><option value="off">Only recommend. A person clicks every action.</option><option value="confirm">Propose actions and wait for my approval</option><option value="auto">Act automatically on non-critical devices</option></select></div>
+  <div class="p"><h2>Voice</h2><label class="fl" for="v_mode">Voice source</label><select id="v_mode"><option value="browser">This browser's voices (free)</option><option value="api">A voice API</option><option value="off">No voice</option></select>
+   <div id="v_br"><label class="fl" for="v_name">Browser voice</label><select id="v_name"></select><label class="fl" for="v_rate">Speed <span id="v_rateV"></span></label><input id="v_rate" type="range" min="0.5" max="2" step="0.05"><label class="fl" for="v_pitch">Pitch <span id="v_pitchV"></span></label><input id="v_pitch" type="range" min="0" max="2" step="0.05"></div>
+   <div id="v_api"><label class="fl" for="v_kind">Voice service</label><select id="v_kind"><option value="openai">OpenAI-compatible speech</option><option value="elevenlabs">ElevenLabs</option><option value="custom">Custom address (receives JSON text, returns audio)</option></select><label class="fl" for="v_url">Address (empty = service default)</label><input id="v_url" placeholder="https://..."><label class="fl" for="v_key">API key</label><input id="v_key" type="text" class="secret" autocomplete="off" data-lpignore="true" data-1p-ignore spellcheck="false" placeholder="paste your key here"><label class="fl" for="v_model">Model</label><input id="v_model" placeholder="service default"><div class="row"><button class="sm" data-act="voiceKeyRm">Remove saved key</button><span id="v_hint" class="mu"></span></div><label class="fl" for="v_voice">Voice name or ID</label><input id="v_voice" list="v_list" autocomplete="off"><datalist id="v_list"></datalist><div class="row"><button class="sm" data-act="voicesLoad">Load voices</button><span class="mu">Fills the list above from your voice service.</span></div></div>
+   <div class="row"><button class="go" data-act="saveVoice">Save voice</button><button data-act="testVoice">Test voice</button><button data-act="voiceDiag">Check my voice setup</button></div><div id="v_stat" class="mu"></div></div>
+ </div>
+ <div class="p"><h2>Permissions <small id="admTxt"></small></h2><div id="s_perms"></div><div id="s_perms2"></div><div class="row"><button class="go" data-act="savePerms">Save permissions</button></div></div>
+ <div class="g gh">
+  <div class="p"><h2>Time and weather</h2><div class="g f"><div><label class="fl" for="c_clock">Clock</label><select id="c_clock"><option value="24">24-hour (15:30)</option><option value="12">12-hour (3:30 PM)</option></select></div><div><label class="fl" for="c_unit">Temperature</label><select id="c_unit"><option value="C">Celsius</option><option value="F">Fahrenheit</option></select></div></div><label class="fl" for="c_city">City for the weather line</label><input id="c_city" placeholder="e.g. Pittsburgh"><div class="row"><button class="go" data-act="wxSave">Save and show weather</button><button data-act="wxOff">Hide weather</button></div><div id="c_wx" class="mu"></div><p class="mu">Weather comes from open-meteo.com. AVT sends it only the city name and coordinates.</p></div>
+  <div class="p"><h2>Voice control</h2><p class="mu">Turn on Mic, then say the assistant's name and what you want: "open devices", "block internet for user rahul", "block website example dot com", "heal the system", "what happened last night". Anything that changes something is repeated back and waits for your "yes".</p><div class="g f"><div><label class="fl" for="vc_lang">Listening language</label><select id="vc_lang"><option value="en-US">English (US)</option><option value="en-IN">English (India)</option><option value="en-GB">English (UK)</option></select></div><div><label class="fl" for="vc_look">Built-in look</label><select id="vc_look"><option value="wizard">Flying wizard</option><option value="orb">Energy orb</option></select></div></div>
+   <div class="row"><button class="go" data-act="trainWake">Teach it how I say the name</button><button data-act="trainStop">Stop training</button><button data-act="clearWake">Reset training</button></div><div class="row"><button data-act="micAllow">Allow the microphone and keep listening</button><span id="vc_mic" class="mu"></span></div><div id="vc_al" class="mu"></div><p class="mu">Training stores how the speech recogniser hears your pronunciation, so waking works with your accent. It does not identify who is speaking: anyone who says the name can wake it, which is why changes always need a yes.</p></div>
+ </div>
+ <div class="p"><h2>Network policies</h2><div class="g f"><div><label class="fl" for="cr_quota">Daily data limit per Wi-Fi user, in MB (0 = none)</label><input id="cr_quota" type="number" min="0"></div><div><label class="ck"><input type="checkbox" id="cr_qon"><span>Alert on logins during quiet hours<small>For lab and office computers, printers, badge readers.</small></span></label></div><div><label class="fl" for="cr_qf">Quiet from hour (0-23)</label><input id="cr_qf" type="number" min="0" max="23"></div><div><label class="fl" for="cr_qt">Quiet until hour</label><input id="cr_qt" type="number" min="0" max="23"></div></div><div class="row"><button class="go" data-act="campSave">Save network policies</button></div>
+  <h2 style="margin-top:1rem">Focus mode <small id="ex_st"></small></h2><p class="mu">For a set time, the chosen zone's Wi-Fi users can reach only the websites you list. Needs the website filter to be the network's DNS server.</p><div class="g f"><div><label class="fl" for="ex_dept">Who</label><select id="ex_dept"></select></div><div><label class="fl" for="ex_min">Minutes</label><input id="ex_min" type="number" min="1" max="600" value="60"></div></div><label class="fl" for="ex_allow">Websites that stay reachable (comma separated)</label><input id="ex_allow" placeholder="docs.example.com, wikipedia.org"><div class="row"><button class="go" data-act="examStart">Start focus mode</button><button data-act="examStop">Stop focus mode</button></div></div>
+ <div class="p"><h2>You and the assistant</h2><label class="fl" for="me_name">What should the assistant call you?</label><input id="me_name" placeholder="Your name"><label class="ck"><input type="checkbox" id="me_wake"><span>Keep listening for the assistant's name<small>After your first click the microphone turns on. Say the name to get a spoken report. Works in Chrome and Edge.</small></span></label><div class="row"><button class="go" data-act="saveMe">Save</button></div></div>
+ <div class="p"><h2>Sample data</h2><label class="ck"><input type="checkbox" id="s_demo"><span>Sample data loaded<small>Unticking removes the sample devices, Wi-Fi users, logs and incidents.</small></span></label><div class="row"><button class="go" data-act="saveDemo">Apply</button><button class="dn" data-act="resetDemo">Clear incidents and logs</button></div></div>
+</section>
+<section class="v" id="v-tm"><div class="p"><h2>Time machine <small id="tmN"></small></h2><p class="mu">Pick a moment. AVT shows what it recorded in the ten minutes before and after.</p><div class="row"><input id="tmT" type="datetime-local" step="1" style="width:auto" aria-label="Moment"><button class="go" data-act="tmGo">Show that moment</button><button data-act="tmStep" data-s="-600">10 min earlier</button><button data-act="tmStep" data-s="600">10 min later</button><button data-act="tmNow">Now</button></div><div id="tmR"></div></div></section>
+<section class="v" id="v-an"><div class="row"><select id="anH" style="width:auto" aria-label="Period"><option value="24">Last 24 hours</option><option value="6">Last 6 hours</option><option value="168">Last 7 days</option></select><span class="mu" id="anN"></span></div><div class="g gh" id="anG"></div></section>
+<section class="v" id="v-track">
+ <div class="p"><h2>Wi-Fi networks this computer can see <small id="wsN"></small></h2><div class="row"><button class="go" data-act="wifiScan">Scan the air now</button><span id="wsMine" class="mu"></span></div><div id="wsNote" class="wn"></div><div id="wsAdv"></div><div class="scroll" style="max-height:20rem"><table><thead><tr><th>Network</th><th>Access point</th><th>Signal</th><th>Channel</th><th>Band</th><th>Security</th></tr></thead><tbody id="wsT"></tbody></table></div></div>
+ <div class="g gh"><div class="p"><h2>Wi-Fi findings <small>from real logs and sessions</small></h2><div id="wsIns"></div></div><div class="p"><h2>Analyse a log you paste</h2><textarea id="alog" rows="5" placeholder="Paste access-point, controller or switch log lines here" aria-label="Log lines"></textarea><div class="row"><button class="go" data-act="logAnalyze">Analyse</button></div><div id="alogR"></div></div></div>
+ <div class="p"><h2>Wi-Fi users by access point <small id="trkSt"></small></h2><p class="mu">Each dot is a Wi-Fi user, placed by signal strength around its access point. Distance is an estimate from signal strength. Direction is not known, so the angle means nothing. Select a dot or a row for details.</p><div id="radars" class="g" style="grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))"></div></div>
+ <div class="p"><h2>Signal by user</h2><div class="scroll"><table><thead><tr><th>User</th><th>Access point</th><th>Signal</th><th>Quality</th><th>Estimated distance</th><th>Last minutes</th><th>Moved between</th></tr></thead><tbody id="trk"></tbody></table></div><div id="trkMe" class="mu"></div></div>
+</section>
+<section class="v" id="v-sec">
+ <div class="g gh"><div class="p"><h2>How AVT protects itself</h2><div id="secC"></div></div>
+ <div class="p"><h2>Admin PIN and User mode <small id="pinSt"></small></h2><p class="mu">With a PIN set, AVT opens in User mode: everything can be viewed and asked, but changes need the PIN.</p><div id="pinCurW"><label class="fl" for="pin_cur">Current PIN</label><input id="pin_cur" type="text" class="secret" inputmode="numeric" autocomplete="off"></div><label class="fl" for="pin_new">New PIN (4 to 8 digits)</label><input id="pin_new" type="text" class="secret" inputmode="numeric" autocomplete="off"><label class="fl" for="pin_q">Security question (used if you forget the PIN)</label><input id="pin_q" placeholder="e.g. Name of my first school" autocomplete="off"><label class="fl" for="pin_a">Answer</label><input id="pin_a" class="secret" autocomplete="off"><div class="row"><button class="go" data-act="pinSave">Save PIN</button><button data-act="pinRemove">Remove PIN</button><button data-act="lockNow">Switch to User mode now</button></div><label class="fl" for="pin_idle">Go back to User mode after this many idle minutes (0 = never)</label><div class="row"><input id="pin_idle" type="number" min="0" max="240" style="flex:1"><button data-act="idleSave">Save</button></div>
+  <h2 style="margin-top:1rem">Key for log senders</h2><div class="row"><button data-act="rotateKey">Make a new key</button><span class="mu">Do this if the key leaks.</span></div></div></div>
+ <div class="p"><h2>Who changed what <small>newest first</small></h2><div id="aud" class="feed" style="height:18rem"></div></div>
+</section>
+</main></div>
+
+<script src="js/01-core.js?v=5.10.0"></script>
+<div id="dr"><div id="drb" data-act="drClose"></div><div id="drp"><div class="row" style="justify-content:space-between"><h1 id="drT" style="margin:0"></h1><button data-act="drClose">Close</button></div><div id="drc"></div></div></div>
+<div id="lock"><div class="p"><h1>AVT is locked</h1><p class="mu">Enter the screen lock PIN to continue.</p><div class="row"><input id="lk" type="text" class="secret" inputmode="numeric" autocomplete="off" placeholder="PIN" aria-label="PIN" style="flex:1"><button class="go" data-act="unlock">Unlock</button></div><div id="lkE" class="bd"></div></div></div>
+<link rel="stylesheet" href="css/01-themes.css?v=5.10.0">
+<script src="js/02-v1.2.js?v=5.10.0"></script>
+<div id="vbar"><span id="vdot"></span><span id="vtxt"></span><span id="vyn" style="display:none"><button class="go sm" data-act="vYes">Yes, do it</button><button class="sm" data-act="vNo">No, cancel</button></span></div>
+<link rel="stylesheet" href="css/02-v1.2.css?v=5.10.0">
+<script src="js/03-v1.3-voice.js?v=5.10.0"></script>
+<link rel="stylesheet" href="css/03-v1.3.css?v=5.10.0">
+<script src="js/04-v1.4-modes.js?v=5.10.0"></script>
+<link rel="stylesheet" href="css/04-v1.5-approvals.css?v=5.10.0">
+<script src="js/05-sound.js?v=5.10.0"></script>
+<link rel="stylesheet" href="css/05-v1.6-systems.css?v=5.10.0">
+<script src="js/06-v1.6-systems.js?v=5.10.0"></script>
+<link rel="stylesheet" href="css/06-v1.7-conversation.css?v=5.10.0">
+<div id="wlab" role="dialog" aria-modal="true" aria-labelledby="wl_h"><div class="p"><h2 id="wl_h">Test and train wake-up</h2><p class="mu" id="wl_how"></p><p id="wl_live" aria-live="polite"></p><p id="wl_score" class="mu"></p><div id="wl_list"></div><p class="mu" style="margin-top:.7rem">Words that wake me now:</p><div id="wl_al"></div><div class="row" style="margin-top:.7rem"><button class="go" data-act="wlStart" id="wl_go">Start listening</button><button data-act="wlClose">Close</button></div></div></div>
+<script src="js/07-v1.7-wake.js?v=5.10.0"></script>
+<link rel="stylesheet" href="css/07-v1.8-dock.css?v=5.10.0">
+<div id="ntip" role="tooltip"></div><div id="notep" role="dialog" aria-label="Notices"></div>
+<script src="js/08-v1.8-dock.js?v=5.10.0"></script>
+<link rel="stylesheet" href="css/08-v1.9.css?v=5.10.0">
+<script src="js/09-v1.9-prediction.js?v=5.10.0"></script>
+<link rel="stylesheet" href="css/09-v2.0.css?v=5.10.0">
+<script src="js/10-v2.0-maya.js?v=5.10.0"></script>
+<link rel="stylesheet" href="css/10-v3.0-evidence.css?v=5.10.0">
+<script src="js/11-v3.0-evidence.js?v=5.10.0"></script>
+<link rel="stylesheet" href="css/11-v3.0-shell.css?v=5.10.0">
+<script src="js/12-v3.0-shell.js?v=5.10.0"></script>
+<link rel="stylesheet" href="css/12-v3.0-reference.css?v=5.10.0">
+<script src="js/13-v3.0-overview.js?v=5.10.0"></script>
+<link rel="stylesheet" href="css/13-v4.0-accounts.css?v=5.10.0">
+<script src="js/14-v4.0-accounts.js?v=5.10.0"></script>
+<link rel="stylesheet" href="css/14-v4.1.css?v=5.10.0">
+<script src="js/15-v4.1-security-evolve.js?v=5.10.0"></script>
+<link rel="stylesheet" href="css/15-v4.1-design-system.css?v=5.10.0">
+<script src="js/16-v4.1-pages.js?v=5.10.0"></script>
+<link rel="stylesheet" href="css/16-obsidian.css?v=5.10.0">
+<link rel="stylesheet" href="css/17-nx5.css?v=5.10.0">
+<script src="js/17-nx5-core.js?v=5.10.0"></script>
+<script src="js/18-nx5-cursor.js?v=5.10.0"></script>
+<script src="js/19-nx5-netmap.js?v=5.10.0"></script>
+<script src="js/20-nx5-maya.js?v=5.10.0"></script>
+<script src="js/21-nx5-connect.js?v=5.10.0"></script>
+<link rel="stylesheet" href="css/18-neural.css?v=5.10.0">
+<script src="js/22-nx52-neural.js?v=5.10.0"></script>
+<script src="js/23-nx52-map.js?v=5.10.0"></script>
+<script src="js/24-nx52-topo.js?v=5.10.0"></script>
+<link rel="stylesheet" href="css/19-nx53.css?v=5.10.0">
+<script src="js/25-nx53-hunt.js?v=5.10.0"></script>
+<script src="js/26-nx53-ops.js?v=5.10.0"></script>
+<link rel="stylesheet" href="css/20-nx54.css?v=5.10.0">
+<script src="js/27-nx54.js?v=5.10.0"></script>
+<link rel="stylesheet" href="css/21-nx542.css?v=5.10.0">
+<script src="js/28-nx542-oncall.js?v=5.10.0"></script>
+<link rel="stylesheet" href="css/22-futuristic.css?v=5.10.0">
+<link rel="stylesheet" href="css/23-scan.css?v=5.10.0">
+<link rel="stylesheet" href="css/24-nexus.css?v=5.10.0">
+<link rel="stylesheet" href="css/25-nexus-bg.css?v=5.10.0">
+<link rel="stylesheet" href="css/26-nexus-layout.css?v=5.10.0">
+<link rel="stylesheet" href="css/27-signal-room.css?v=5.10.0">
+<script src="js/29-scan-explorer.js?v=5.10.0"></script>
+<script src="js/nexus-globe-wire.js?v=5.10.0"></script>
+<script src="js/nexus-flatmap.js?v=5.10.0"></script>
+<script src="js/nexus-settings-tabs.js?v=5.10.0"></script>
+<script type="module" src="js/nexus-globe.js?v=5.10.0"></script>
+
+</body>
+</html>

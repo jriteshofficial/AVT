@@ -1,0 +1,33 @@
+{
+ "DEF": {
+  "on": false,
+  "bind": "0.0.0.0",
+  "services": {
+   "ssh": {
+    "on": true,
+    "port": 2222
+   },
+   "telnet": {
+    "on": true,
+    "port": 2323
+   },
+   "http": {
+    "on": true,
+    "port": 8088
+   },
+   "tcp": {
+    "on": false,
+    "port": 3390
+   }
+  }
+ },
+ "LABEL": {
+  "ssh": "SSH",
+  "telnet": "Telnet",
+  "http": "Web admin page",
+  "tcp": "TCP trap"
+ },
+ "PAGE": {
+  "$bytes": "<!doctype html><html><head><meta charset=utf-8><title>Device administration</title><style>body{font:14px sans-serif;background:#eef1f4;display:grid;place-items:center;height:100vh;margin:0}form{background:#fff;padding:28px;border-radius:8px;box-shadow:0 2px 10px #0002;width:260px}input{width:100%;margin:6px 0 12px;padding:8px;box-sizing:border-box}button{width:100%;padding:9px}</style></head><body><form method=post action=/login><h3>Administration</h3><label>User name<input name=username></label><label>Password<input name=password type=password></label><button>Sign in</button></form></body></html>"
+ }
+}

@@ -1,0 +1,19 @@
+/target
+.DS_Store
+# made while AVT runs
+*.db
+*.db-*
+*.pre-restore-*
+.ingest_key
+.setup_code
+.avt_keys*
+.avt_secret
+/evidence/
+/backups/
+/logs/
+/outbox/
+/.avt-qa/
+/.qr-tmp/
+/qrcode-generator-*.tgz
+/avt-rust-port-final.zip
+/AVT-Windows-x64.zip

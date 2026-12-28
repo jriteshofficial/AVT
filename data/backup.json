@@ -1,0 +1,15 @@
+{
+ "MAGIC": {
+  "$bytes": "AVTBK2\n"
+ },
+ "CHUNK": 1048576,
+ "SCRYPT": {
+  "n": 131072,
+  "r": 8,
+  "p": 1
+ },
+ "EXTRA": [
+  ".avt_keys",
+  ".ingest_key"
+ ]
+}

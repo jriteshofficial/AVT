@@ -1,0 +1,81 @@
+{
+ "TEAMS": {
+  "security": {
+   "name": "Security team",
+   "dept": "Security department",
+   "does": "Contains attacks: isolates devices, blocks attacker addresses, closes incidents"
+  },
+  "network": {
+   "name": "Network team",
+   "dept": "IT department",
+   "does": "Wi-Fi users, internet access, the website filter, unknown devices, network scans"
+  },
+  "server": {
+   "name": "Server team",
+   "dept": "IT department",
+   "does": "AVT's own services, the database, watched files"
+  },
+  "helpdesk": {
+   "name": "Help desk team",
+   "dept": "IT department",
+   "does": "Focus mode, drills and other requests from staff"
+  }
+ },
+ "COMMAND": [
+  [
+   "Dispatcher",
+   "Reads each request and problem and chooses the team that must fix it"
+  ],
+  [
+   "Planner",
+   "Turns findings into a step-by-step work order"
+  ],
+  [
+   "Reporter",
+   "Tells you what was done after you approve"
+  ]
+ ],
+ "CHOICES": [
+  "Leave for now",
+  "Mark as known",
+  "Isolate"
+ ],
+ "SMALL": [
+  [
+   "^(thanks|thank you|thankyou|shukriya|dhanyavad)",
+   {
+    "$fn": "<lambda>"
+   }
+  ],
+  [
+   "^how are you|^how('s| is) it going|^kaise ho",
+   {
+    "$fn": "<lambda>"
+   }
+  ],
+  [
+   "^who are you|^what is your name|^what are you",
+   {
+    "$fn": "<lambda>"
+   }
+  ],
+  [
+   "^who am i|^who is (the|your) boss",
+   {
+    "$fn": "<lambda>"
+   }
+  ],
+  [
+   "^(good ?night|bye|goodbye|see you|that is all|that's all|stop conversation|end conversation)",
+   {
+    "$fn": "<lambda>"
+   }
+  ],
+  [
+   "^(what can you do|help)$",
+   {
+    "$fn": "<lambda>"
+   }
+  ]
+ ]
+}

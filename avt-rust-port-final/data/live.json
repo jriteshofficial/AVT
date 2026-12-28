@@ -1,0 +1,328 @@
+{
+ "BASE": "https://api.openai.com",
+ "VOICES": [
+  "marin",
+  "cedar",
+  "alloy",
+  "ash",
+  "ballad",
+  "coral",
+  "echo",
+  "sage",
+  "shimmer",
+  "verse"
+ ],
+ "DEF": {
+  "on": true,
+  "model": "gpt-realtime-2.1",
+  "voice": "marin",
+  "key": "",
+  "idle": 90,
+  "speed": "fast",
+  "barge": "smart"
+ },
+ "SPEEDS": {
+  "fast": "high",
+  "balanced": "auto",
+  "patient": "low"
+ },
+ "BARGES": [
+  "smart",
+  "any",
+  "off"
+ ],
+ "LANGS": {
+  "en": "English",
+  "hi": "Hindi",
+  "es": "Spanish",
+  "fr": "French",
+  "de": "German",
+  "ar": "Arabic",
+  "zh": "Chinese",
+  "ja": "Japanese",
+  "ko": "Korean",
+  "pt": "Portuguese",
+  "ur": "Urdu",
+  "bn": "Bengali",
+  "ne": "Nepali"
+ },
+ "TOOLS": [
+  {
+   "type": "function",
+   "name": "get_status",
+   "description": "Fresh network status. Only needed when the snapshot in your instructions may be out of date.",
+   "parameters": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "type": "function",
+   "name": "list_alerts",
+   "description": "Open alerts and incidents, most serious first.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "severity": {
+      "type": "string",
+      "enum": [
+       "critical",
+       "high",
+       "medium",
+       "low"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "type": "function",
+   "name": "explain_incident",
+   "description": "Explain an incident: summary, likely cause, MITRE, confidence, evidence, other explanations, blast radius, next steps. Leave incident_id empty for the most serious open one.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "incident_id": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  {
+   "type": "function",
+   "name": "list_devices",
+   "description": "List devices. filter: all, unknown, offline, isolated, online. Optional department.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "filter": {
+      "type": "string",
+      "enum": [
+       "all",
+       "unknown",
+       "offline",
+       "isolated",
+       "online"
+      ]
+     },
+     "department": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  {
+   "type": "function",
+   "name": "wifi_users",
+   "description": "Who is on the Wi-Fi right now.",
+   "parameters": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "type": "function",
+   "name": "find_risks",
+   "description": "Weak points: the most exposed devices with reasons, and notable findings.",
+   "parameters": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "type": "function",
+   "name": "predict_next",
+   "description": "What an attacker could plausibly do next, with confidence and reasons. Optional incident_id.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "incident_id": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  {
+   "type": "function",
+   "name": "investigate",
+   "description": "Run AVT's investigation agents (security, network, Wi-Fi, server, web, database, prediction) together on a question and return one combined result.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "question": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  {
+   "type": "function",
+   "name": "search_logs",
+   "description": "Search recorded log lines by text over the last hours.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string"
+     },
+     "hours": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  {
+   "type": "function",
+   "name": "connected_systems",
+   "description": "Status of connected systems such as login pages and outside services.",
+   "parameters": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "type": "function",
+   "name": "pending_approvals",
+   "description": "Work orders waiting for the user's approval.",
+   "parameters": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "type": "function",
+   "name": "incident_report",
+   "description": "Open the full investigation report for an incident.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "incident_id": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  {
+   "type": "function",
+   "name": "agent_status",
+   "description": "What each of AVT's agents is doing right now.",
+   "parameters": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "type": "function",
+   "name": "simulate",
+   "description": "Digital twin: run one what-if on a copy of the network. scenario: compromise, isolate, fix (need device) or segment (needs department). Never changes the real network.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "scenario": {
+      "type": "string",
+      "enum": [
+       "compromise",
+       "isolate",
+       "fix",
+       "segment"
+      ]
+     },
+     "device": {
+      "type": "string"
+     },
+     "department": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  {
+   "type": "function",
+   "name": "compare_responses",
+   "description": "Digital twin: imagine a device is hacked and compare isolating it with fixing it; says which leaves the lowest risk. Never changes the real network.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "device": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  {
+   "type": "function",
+   "name": "notify_it",
+   "description": "Send a short message to the IT department's channel, only when the user asks for it.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "message": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  {
+   "type": "function",
+   "name": "avt_action",
+   "description": "Ask AVT to change something: block or allow a website or Wi-Fi user, isolate a device, scan the network, fix problems, heal the system, open a page. Changes create an approval; tell the user what waits.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string",
+      "description": "The request as one plain English sentence"
+     }
+    }
+   }
+  },
+  {
+   "type": "function",
+   "name": "avt_decide",
+   "description": "Approve or reject what is waiting, only after the user clearly said yes or no.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "approve": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "approve"
+    ]
+   }
+  },
+  {
+   "type": "function",
+   "name": "clear_conversation",
+   "description": "Clear the conversation transcript and start fresh, when the user asks.",
+   "parameters": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "type": "function",
+   "name": "end_conversation",
+   "description": "End the voice conversation when the user says goodbye.",
+   "parameters": {
+    "type": "object",
+    "properties": {}
+   }
+  }
+ ],
+ "OUT": [
+  [
+   "ok",
+   "Normal"
+  ],
+  [
+   "warn",
+   "Warning"
+  ],
+  [
+   "crit",
+   "Critical"
+  ]
+ ]
+}

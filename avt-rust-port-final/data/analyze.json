@@ -1,0 +1,203 @@
+{
+ "MAX_PCAP": 41943040,
+ "MAX_FILE": 26214400,
+ "MAX_PKTS": 2000000,
+ "HTTP_REQ": {
+  "$re": "^(GET|POST|PUT|HEAD|DELETE|OPTIONS|PATCH|CONNECT) (\\S{1,2048}) HTTP/1\\.[01]\\r\\n",
+  "i": false,
+  "m": false,
+  "s": true,
+  "bytes": true
+ },
+ "BAD_UA": {
+  "$re": "powershell|wget|curl/|python-requests|python-urllib|go-http-client|winhttp|certutil|bitsadmin|nmap|masscan|sqlmap|nikto",
+  "i": true,
+  "m": false,
+  "s": false,
+  "bytes": false
+ },
+ "BAD_DL": {
+  "$re": "\\.(exe|dll|scr|ps1|hta|vbs|js|jar|bat|msi|lnk|iso|bin|sh|elf)(\\?|$)",
+  "i": true,
+  "m": false,
+  "s": false,
+  "bytes": false
+ },
+ "PORT_NAME": {
+  "20": "ftp-data",
+  "21": "ftp",
+  "22": "ssh",
+  "23": "telnet",
+  "25": "smtp",
+  "53": "dns",
+  "80": "http",
+  "110": "pop3",
+  "123": "ntp",
+  "135": "msrpc",
+  "137": "netbios",
+  "139": "netbios",
+  "143": "imap",
+  "389": "ldap",
+  "443": "https",
+  "445": "smb",
+  "465": "smtps",
+  "587": "submission",
+  "636": "ldaps",
+  "993": "imaps",
+  "995": "pop3s",
+  "1433": "mssql",
+  "1883": "mqtt",
+  "3306": "mysql",
+  "3389": "rdp",
+  "5060": "sip",
+  "5432": "postgres",
+  "5900": "vnc",
+  "6379": "redis",
+  "8080": "http-alt",
+  "8443": "https-alt"
+ },
+ "SUS_STR": [
+  [
+   {
+    "$re": "(?i)powershell(\\.exe)?\\s+(-[a-z]+\\s+)*-e(nc(odedcommand)?)?\\s",
+    "i": true,
+    "m": false,
+    "s": false,
+    "bytes": true
+   },
+   "encoded PowerShell",
+   "T1059.001 PowerShell"
+  ],
+  [
+   {
+    "$re": "(?i)(downloadstring|downloadfile|invoke-webrequest|net\\.webclient|start-bitstransfer)",
+    "i": true,
+    "m": false,
+    "s": false,
+    "bytes": true
+   },
+   "downloads more code",
+   "T1105 Ingress Tool Transfer"
+  ],
+  [
+   {
+    "$re": "(?i)(iex\\s*\\(|invoke-expression|frombase64string)",
+    "i": true,
+    "m": false,
+    "s": false,
+    "bytes": true
+   },
+   "runs code built at run time",
+   "T1027 Obfuscated Files or Information"
+  ],
+  [
+   {
+    "$re": "(?i)(vssadmin(\\.exe)?\\s+delete\\s+shadows|wbadmin\\s+delete|bcdedit\\s+/set\\s+.*recoveryenabled\\s+no)",
+    "i": true,
+    "m": false,
+    "s": false,
+    "bytes": true
+   },
+   "deletes backups or shadow copies",
+   "T1490 Inhibit System Recovery"
+  ],
+  [
+   {
+    "$re": "(?i)(mimikatz|sekurlsa|lsadump|procdump.{0,20}lsass)",
+    "i": true,
+    "m": false,
+    "s": false,
+    "bytes": true
+   },
+   "credential theft tool",
+   "T1003 OS Credential Dumping"
+  ],
+  [
+   {
+    "$re": "(?i)(software\\\\microsoft\\\\windows\\\\currentversion\\\\run|schtasks(\\.exe)?\\s+/create)",
+    "i": true,
+    "m": false,
+    "s": false,
+    "bytes": true
+   },
+   "persistence at startup",
+   "T1547 Boot or Logon Autostart Execution"
+  ],
+  [
+   {
+    "$re": "(?i)(virtualalloc|writeprocessmemory|createremotethread|ntunmapviewofsection)",
+    "i": true,
+    "m": false,
+    "s": false,
+    "bytes": true
+   },
+   "process injection functions",
+   "T1055 Process Injection"
+  ],
+  [
+   {
+    "$re": "(?i)(your files (have been|are) encrypted|bitcoin|\\.onion|decrypt(ion)? key)",
+    "i": true,
+    "m": false,
+    "s": false,
+    "bytes": true
+   },
+   "ransom note wording",
+   "T1486 Data Encrypted for Impact"
+  ],
+  [
+   {
+    "$re": "(?i)(certutil(\\.exe)?\\s+.*-urlcache|bitsadmin\\s+/transfer|mshta\\s+https?:)",
+    "i": true,
+    "m": false,
+    "s": false,
+    "bytes": true
+   },
+   "abuses a built-in Windows tool",
+   "T1218 System Binary Proxy Execution"
+  ],
+  [
+   {
+    "$re": "(?i)(AutoOpen|Document_Open|Workbook_Open|Shell\\(|WScript\\.Shell|CreateObject)",
+    "i": true,
+    "m": false,
+    "s": false,
+    "bytes": true
+   },
+   "Office macro that starts on open",
+   "T1204.002 Malicious File"
+  ],
+  [
+   {
+    "$re": "(?i)(keylog|GetAsyncKeyState|SetWindowsHookEx)",
+    "i": true,
+    "m": false,
+    "s": false,
+    "bytes": true
+   },
+   "watches the keyboard",
+   "T1056.001 Keylogging"
+  ]
+ ],
+ "URL_RE": {
+  "$re": "https?://[a-zA-Z0-9.-]{3,253}(?::\\d{1,5})?(?:/[^\\s\\\"'<>\\x00]{0,200})?",
+  "i": false,
+  "m": false,
+  "s": false,
+  "bytes": true
+ },
+ "IP_RE": {
+  "$re": "\\b(?:(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\.){3}(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\b",
+  "i": false,
+  "m": false,
+  "s": false,
+  "bytes": true
+ },
+ "DOM_RE": {
+  "$re": "\\b(?:[a-zA-Z0-9-]{1,63}\\.)+(?:com|net|org|io|ru|cn|info|biz|xyz|top|co|uk|de|in|us|cc|tk|onion|su|pw|site|online|club)\\b",
+  "i": false,
+  "m": false,
+  "s": false,
+  "bytes": true
+ }
+}

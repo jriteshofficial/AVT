@@ -1,0 +1,45 @@
+/* 26-nexus-layout.css — dashboard top row (5.9.1).
+   Globe (left) and Network Topology (right) sit side by side on one row, with the same height.
+   The globe has no dark box and no starfield behind it: it sits directly on the page background.
+   Globe / Flat switch is back in the globe panel header; both views keep the same panel. */
+
+#v-ov .gt-row {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1rem; align-items: stretch; margin-bottom: 1rem;
+}
+#v-ov .gt-row > .p { min-width: 0; margin: 0; display: flex; flex-direction: column; }
+
+/* globe panel body: no dark rectangle, no border, no fill around the earth */
+#nxGlobeP .g-wrap { flex: 1; grid-template-columns: minmax(0, 1fr) minmax(0, 44%); }
+#nxGlobeP .g-map {
+  height: 300px; background: none; border: 0; border-radius: 0; overflow: visible;
+}
+#nxGlobeP .g-wrap.quiet { grid-template-columns: 1fr; }
+#nxGlobeP .g-wrap.quiet #nxGlobe { width: min(340px, 90%); }
+#nxGlobeP .g-leg { margin-top: .4rem; }
+
+/* topology: fill the row height, keep the diagram centred */
+#v-ov .gt-row #topo #topoC { flex: 1; display: flex; align-items: center; justify-content: center; }
+#v-ov .gt-row #topo svg { height: auto; max-height: 300px; width: 100%; }
+
+/* Security Operations Overview is now alone in its row: give it the full width */
+#v-ov .ovr:has(> .p:only-child) { grid-template-columns: minmax(0, 1fr); }
+
+@media (max-width: 1100px) {
+  #v-ov .gt-row { grid-template-columns: minmax(0, 1fr); }
+  #nxGlobeP .g-map { height: 240px; }
+}
+
+/* header: when the demo chip wraps, keep the Globe / Flat switch on the right */
+#nxGlobeP .ph { flex-wrap: wrap; }
+#nxGlobeP .gb-sw { margin-left: auto; }
+/* flat map: size to the map itself and centre it in the panel */
+#nxGlobeP .g-map:has(svg) { height: auto; min-height: 260px; display: flex; align-items: center; justify-content: center; }
+#nxGlobeP .g-map:has(svg) svg { width: 100%; height: auto; }
+
+/* Flat mode: the map fills the whole panel width, no frame or border (5.9.2) */
+#nxGlobeP .g-wrap:has(svg) { grid-template-columns: minmax(0, 1fr); }
+#nxGlobeP .g-wrap:has(svg) #nxGlobe { width: 100% !important; order: 1; }
+#nxGlobeP .g-wrap:has(svg) #nxGlobeSide { order: 2; }
+#nxGlobeP .g-map:has(svg) { width: 100%; min-height: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+#nxGlobeP .g-map:has(svg) svg { width: 100%; height: auto; max-height: none; display: block; border: 0; border-radius: 0; }

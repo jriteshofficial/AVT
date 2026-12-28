@@ -1,0 +1,296 @@
+{
+ "CHAIN": [
+  "Initial Access",
+  "Execution",
+  "Persistence",
+  "Privilege Escalation",
+  "Credential Access",
+  "Discovery",
+  "Lateral Movement",
+  "Collection",
+  "Exfiltration",
+  "Impact"
+ ],
+ "NEXT": {
+  "Initial Access": [
+   [
+    "Execution",
+    "T1059 Command and Scripting Interpreter",
+    "commands or scripts run on the device",
+    []
+   ],
+   [
+    "Credential Access",
+    "T1003 OS Credential Dumping",
+    "passwords read from the device",
+    []
+   ]
+  ],
+  "Execution": [
+   [
+    "Credential Access",
+    "T1003 OS Credential Dumping",
+    "passwords read from the device",
+    []
+   ],
+   [
+    "Lateral Movement",
+    "T1021 Remote Services",
+    "logins from this device to its neighbours",
+    [
+     22,
+     445,
+     3389,
+     5900
+    ]
+   ],
+   [
+    "Impact",
+    "T1486 Data Encrypted for Impact",
+    "files being encrypted",
+    [
+     445
+    ]
+   ]
+  ],
+  "Credential Access": [
+   [
+    "Lateral Movement",
+    "T1021 Remote Services",
+    "the stolen login used on other devices",
+    [
+     22,
+     445,
+     3389,
+     5900
+    ]
+   ],
+   [
+    "Initial Access",
+    "T1078 Valid Accounts",
+    "a successful login with the guessed password",
+    [
+     22,
+     3389
+    ]
+   ]
+  ],
+  "Discovery": [
+   [
+    "Lateral Movement",
+    "T1021 Remote Services",
+    "connection attempts to the devices that were scanned",
+    [
+     22,
+     445,
+     3389,
+     5900
+    ]
+   ],
+   [
+    "Credential Access",
+    "T1110 Brute Force",
+    "password guessing against the services that were found",
+    [
+     22,
+     3389,
+     21,
+     23
+    ]
+   ]
+  ],
+  "Lateral Movement": [
+   [
+    "Collection",
+    "T1005 Data from Local System",
+    "files gathered on the reached devices",
+    []
+   ],
+   [
+    "Impact",
+    "T1486 Data Encrypted for Impact",
+    "files being encrypted on several devices",
+    [
+     445
+    ]
+   ]
+  ],
+  "Collection": [
+   [
+    "Exfiltration",
+    "T1048 Exfiltration Over Alternative Protocol",
+    "large outbound transfers",
+    []
+   ]
+  ],
+  "Exfiltration": [
+   [
+    "Impact",
+    "T1486 Data Encrypted for Impact",
+    "encryption or deletion after the data left",
+    [
+     445
+    ]
+   ]
+  ],
+  "Impact": [
+   [
+    "Lateral Movement",
+    "T1021 Remote Services",
+    "the same damage spreading to neighbours",
+    [
+     22,
+     445,
+     3389,
+     5900
+    ]
+   ]
+  ]
+ },
+ "RISKY": {
+  "23": [
+   "Telnet",
+   10
+  ],
+  "21": [
+   "FTP",
+   7
+  ],
+  "3389": [
+   "Remote Desktop",
+   8
+  ],
+  "445": [
+   "Windows file sharing",
+   8
+  ],
+  "5900": [
+   "VNC",
+   8
+  ],
+  "22": [
+   "SSH",
+   3
+  ],
+  "3306": [
+   "MySQL",
+   5
+  ],
+  "1433": [
+   "SQL Server",
+   5
+  ],
+  "80": [
+   "HTTP without encryption",
+   2
+  ]
+ },
+ "CRIT": {
+  "critical": 1.0,
+  "high": 0.85,
+  "medium": 0.65,
+  "low": 0.45
+ },
+ "SEVP": {
+  "critical": 40,
+  "high": 28,
+  "medium": 15,
+  "low": 8
+ },
+ "ALT": {
+  "brute": "A user who forgot a password, or a misconfigured script retrying a login.",
+  "cred_ok": "The real user finally typing the right password after several mistakes.",
+  "cmd_exec": "An administrator running a maintenance script.",
+  "cred_dump": "A security tool or penetration test that is authorised.",
+  "ransom": "A backup or encryption tool run by IT.",
+  "scan": "A vulnerability scanner or network inventory tool run by IT.",
+  "ddos": "A sudden burst of legitimate traffic, for example a product launch or a sale.",
+  "exfil": "A large backup, software update or cloud sync.",
+  "iot_default": "A technician setting up the device with factory credentials.",
+  "rogue": "A new device that has not been added to the inventory yet, or a visitor's device.",
+  "authlock": "Someone who forgot their own AVT password.",
+  "inject": "Log text that happens to contain instruction-like words."
+ },
+ "ASSUME": [
+  "AVT has no switch or firewall rules, so it assumes devices in the same department can reach each other and departments reach each other through the core network.",
+  "Likelihoods are rule-based estimates from recorded evidence, not measured probabilities."
+ ],
+ "KINDS": {
+  "compromise": "What if this device is compromised?",
+  "isolate": "What if we isolate this device?",
+  "segment": "What if we cut this department off from the others?",
+  "fix": "What if we fix this device (close risky services, resolve its incidents)?"
+ },
+ "BLOCKED": [
+  "isolate",
+  "block_ip",
+  "disable_account"
+ ],
+ "PERMS": {
+  "Assistant": {
+   "may": [
+    "read network data",
+    "open pages",
+    "propose changes"
+   ],
+   "never": [
+    "execute a change without approval"
+   ]
+  },
+  "Dispatcher": {
+   "may": [
+    "read incidents and health",
+    "create work orders"
+   ],
+   "never": [
+    "execute work orders"
+   ]
+  },
+  "Security team": {
+   "may": [
+    "isolate a device",
+    "block an address",
+    "close an incident"
+   ],
+   "never": [
+    "act without an approved work order"
+   ]
+  },
+  "Network team": {
+   "may": [
+    "block or allow a website",
+    "allow or deny a Wi-Fi user",
+    "scan the network"
+   ],
+   "never": [
+    "act without an approved work order"
+   ]
+  },
+  "Server team": {
+   "may": [
+    "trim AVT's database",
+    "restart AVT's own services"
+   ],
+   "never": [
+    "touch other servers"
+   ]
+  },
+  "Help desk team": {
+   "may": [
+    "focus mode",
+    "practice drills"
+   ],
+   "never": [
+    "act without an approved work order"
+   ]
+  },
+  "Response engine": {
+   "may": [
+    "run an approved action"
+   ],
+   "never": [
+    "run while emergency stop is on"
+   ]
+  }
+ }
+}

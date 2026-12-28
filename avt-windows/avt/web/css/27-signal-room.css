@@ -1,0 +1,66 @@
+/* 27-signal-room.css — "Signal Room" look for the dashboard (5.10.0, phase 1).
+   Scoped to body.nx-globe (set only on the dashboard), so other pages keep their look.
+   Design intent: one hero (the live globe), hairline structure instead of boxed cards,
+   an editorial serif for section titles, and one accent colour. Severity colours stay reserved. */
+
+body.nx-globe {
+  --sr-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+  --sr-hair: color-mix(in srgb, var(--line) 70%, transparent);
+  --sr-accent: var(--calm);
+}
+
+/* panels: no card chrome, a hairline above each section */
+body.nx-globe #v-ov .p {
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid var(--sr-hair) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  padding-top: 1.1rem !important;
+}
+
+/* section titles: serif, sentence case, no tracked caps */
+body.nx-globe #v-ov .ph h2 {
+  font-family: var(--sr-serif);
+  font-weight: 400;
+  font-size: 1.4rem;
+  letter-spacing: -.01em;
+  text-transform: none;
+  color: var(--tx);
+}
+body.nx-globe #v-ov .ph .hic { color: var(--sr-accent); opacity: .85; }
+
+/* hero: the globe gets the most height on the page */
+body.nx-globe #nxGlobeP .g-map { height: 400px; }
+body.nx-globe #nxGlobeP .g-wrap.quiet #nxGlobe { width: min(420px, 92%); }
+
+/* the topology diagram sits on the same baseline as the globe */
+body.nx-globe #v-ov .gt-row #topo svg { max-height: 340px; }
+
+/* one accent: links and the active toggle use the signal colour */
+body.nx-globe #v-ov a { color: var(--sr-accent); }
+body.nx-globe #nxGlobeP .gb-sw button[aria-pressed="true"] {
+  border-color: var(--sr-accent);
+  color: var(--sr-accent);
+}
+
+@media (max-width: 1100px) {
+  body.nx-globe #nxGlobeP .g-map { height: 300px; }
+}
+
+/* specificity fixes: titles and the globe panel's left rule */
+body.nx-globe .gt-row .p .ph h2,
+body.nx-globe .ovr .p .ph h2 {
+  font-family: var(--sr-serif) !important;
+  font-weight: 400 !important;
+  font-size: 1.4rem !important;
+  text-transform: none !important;
+}
+body.nx-globe #nxGlobeP,
+body.nx-globe #topo {
+  border-left: 0 !important;
+  border-right: 0 !important;
+}
+body.nx-globe #v-ov .p::before,
+body.nx-globe #v-ov .p::after { content: none !important; display: none !important; }

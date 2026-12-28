@@ -1,0 +1,1 @@
+window._bg=0;(function(){const P=EventSource.prototype,add=P.addEventListener;P.addEventListener=function(t,f,o){return add.call(this,t,typeof f==="function"?function(ev){window._bg++;try{return f.call(this,ev)}finally{window._bg--}}:f,o)}})();

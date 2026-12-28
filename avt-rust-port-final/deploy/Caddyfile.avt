@@ -1,0 +1,33 @@
+    # Signed mobile/on-call endpoints are separately authorized by AVT one-time HMAC tokens.
+    # Twilio and Telegram users must reach these callbacks without the human browser gate.
+    @avt_signed_callbacks {
+        host avt.example.com
+        path /ack /js/ack.js /api/oncall/act /api/oncall/brief /api/voice/twiml /api/voice/gather
+    }
+    handle @avt_signed_callbacks {
+        header Cache-Control "no-store"
+        header Referrer-Policy "no-referrer"
+        header X-Robots-Tag "noindex, nofollow"
+        header Cloudflare-CDN-Cache-Control "no-store"
+        reverse_proxy avt:8080 {
+            header_up -Authorization
+        }
+    }
+
+    # AVT dashboard and all other pages require this password.
+    @avt host avt.example.com
+    handle @avt {
+        basic_auth {
+            avt HASH
+        }
+        header Cache-Control "no-store"
+        header Referrer-Policy "no-referrer"
+        header X-Robots-Tag "noindex, nofollow"
+        # Cloudflare must not keep copies, or it would hand them out without asking for the password.
+        header Cloudflare-CDN-Cache-Control "no-store"
+        reverse_proxy avt:8080 {
+            # AVT has no use for the password, so it never sees it.
+            header_up -Authorization
+        }
+    }
+

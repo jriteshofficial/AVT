@@ -1,0 +1,33 @@
+/* v1.8: the menu is a slim dock on top; the left column is gone */
+#app{display:block}
+aside{position:sticky;top:0;z-index:8;height:auto;flex-direction:row;align-items:center;gap:.7rem;padding:.4rem .9rem!important;overflow:visible;border-right:0;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+aside .brand{margin:0;flex:none}.brand img,.brand .mk{width:2rem;height:2rem;border-radius:10px;font-size:.7rem}.brand span{display:none}.brand b{max-width:11rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#profB{margin:0;flex:none}#profS{flex:none;width:auto;max-width:9.5rem}#av.docked{--avs:36px!important;z-index:21}aside{padding-right:3.8rem!important}
+aside .foot{display:none}
+#nav{display:flex;flex:1;min-width:0;gap:.1rem;overflow-x:auto;scrollbar-width:none;padding:.2rem;justify-content:safe center;flex-wrap:nowrap}#nav::-webkit-scrollbar{display:none}
+#nav button,aside.tight nav button,aside.tighter nav button{width:auto;flex:none;font-size:0;gap:0;padding:.42rem .55rem;border-radius:999px;min-height:2.15rem;position:relative;box-shadow:none}
+#nav button i{font-size:1rem;width:auto;display:grid;place-items:center}
+#nav button.cur,[data-theme] #nav button.cur{font-size:.82rem;gap:.4rem;padding:.42rem .9rem .42rem .7rem;background:color-mix(in srgb,var(--calm) 16%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--calm) 45%,transparent),0 0 16px color-mix(in srgb,var(--calm) 18%,transparent)}
+#nav .bdg{font-size:.6rem;position:absolute;top:-.15rem;right:-.2rem;margin:0;padding:0 .3rem}
+#ntip{position:fixed;z-index:40;background:var(--s2);border:1px solid var(--line);border-radius:8px;padding:.2rem .55rem;font-size:.76rem;pointer-events:none;display:none;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+#wireBox{position:static}
+@media(max-width:980px){aside{flex-wrap:wrap}#nav{flex-basis:100%;justify-content:flex-start}}
+/* notices */
+#notep{position:fixed;z-index:35;width:min(22rem,calc(100vw - 1.4rem));max-height:60vh;overflow:auto;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:.6rem .7rem;display:none;box-shadow:0 12px 30px rgba(0,0,0,.4)}#notep.on{display:block}
+#notep div{padding:.35rem 0;border-top:1px solid var(--line);font-size:.8rem}#notep div b{display:block}#notep div small{color:var(--mu)}
+#noteb[data-n]:not([data-n="0"])::after{content:attr(data-n);margin-left:.35rem;background:var(--warn);color:var(--bg);border-radius:9px;padding:0 .35rem;font-size:.68rem;font-weight:700}
+/* real-time voice */
+#rtbar{display:none;align-items:center;gap:.5rem;margin:.4rem 0 .1rem}#avb.rt #rtbar{display:flex}
+#rtdot{width:.6rem;height:.6rem;border-radius:50%;background:var(--mu);flex:none}
+#rtbar[data-s=listening] #rtdot{background:var(--ok)}#rtbar[data-s=user] #rtdot{background:var(--calm)}#rtbar[data-s=speaking] #rtdot{background:var(--ai)}#rtbar[data-s=thinking] #rtdot,#rtbar[data-s=connecting] #rtdot,#rtbar[data-s=reconnecting] #rtdot{background:var(--warn)}#rtbar[data-s=error] #rtdot{background:var(--bad)}
+#rtst{font-size:.76rem;min-width:6.2rem}#rtwave{flex:1;min-width:0;height:34px}
+.tm.cut::after{content:" (interrupted)";color:var(--mu);font-style:italic}
+/* neural analytics */
+#anNeu svg{width:100%;display:block}#anNeu text{fill:var(--tx);font-size:11px}#anNeu text.s{fill:var(--mu);font-size:10px}
+#anNeu .nl{fill:none;stroke-linecap:round;opacity:.5;transition:opacity .15s}#anNeu .nn,#tmNet .nn{cursor:pointer;pointer-events:bounding-box}#anNeu .nn circle{stroke:var(--s1);stroke-width:2}
+#anNeu svg.hl .nl:not(.on){opacity:.07}#anNeu svg.hl .nn:not(.on){opacity:.3}#anNeu svg.hl .nl.on{opacity:.95}#anNeu svg.hl .pulse{display:none}
+#anNeu .nn:focus-visible circle{stroke:var(--tx)}
+#anInfo{min-height:1.3rem;font-size:.82rem}
+#anIns div{display:flex;gap:.6rem;align-items:baseline;justify-content:space-between;padding:.4rem 0;border-top:1px solid var(--line);font-size:.84rem}#anIns div:first-child{border-top:0}
+#anIns i{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;margin-right:.5rem;flex:none}
+@media(prefers-reduced-motion:reduce){#anNeu .pulse{display:none}}
