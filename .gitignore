@@ -1,6 +1,6 @@
 /target
 .DS_Store
-# made while AVT runs
+# Runtime data created while AVT runs
 *.db
 *.db-*
 *.pre-restore-*
@@ -10,7 +10,10 @@
 .avt_secret
 /evidence/
 /backups/
-/logs/
+# Keep logs out of Git at every directory depth.
+logs/
+*.log
+*.log.*
 /outbox/
 /.avt-qa/
 /.qr-tmp/
