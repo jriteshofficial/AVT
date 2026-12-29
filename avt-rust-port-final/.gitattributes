@@ -1,3 +1,0 @@
-# Git on Windows must not change line endings: the Linux scripts and the test files depend on them.
-* -text
-*.bat text eol=crlf

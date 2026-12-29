@@ -1,8 +1,0 @@
-nav i svg{display:block}nav i{width:1.3rem;display:grid;place-items:center}
-#wx{font-size:.78rem;color:var(--tx);margin-top:.15rem}#badges button{border-color:var(--warn);color:var(--warn)}
-#vbar{position:fixed;left:50%;bottom:.8rem;transform:translateX(-50%);z-index:22;display:none;align-items:center;gap:.6rem;max-width:min(44rem,calc(100vw - 2rem));background:var(--s2);border:1px solid var(--calm);border-radius:999px;padding:.45rem 1rem;box-shadow:0 0 calc(24px*var(--glow)) color-mix(in srgb,var(--calm) 40%,transparent),0 8px 24px rgba(0,0,0,.4);font-size:.85rem}
-#vbar.on{display:flex}#avb{position:fixed;left:50%;right:auto;top:auto;bottom:3.7rem;transform:translateX(-50%);width:min(42rem,calc(100vw - 2rem));z-index:21;border-radius:16px}#avt{max-height:8.5rem}main{padding-bottom:14rem}#vtxt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#vyn{display:flex;gap:.3rem;flex:none}
-#vdot{width:.8rem;height:.8rem;border-radius:50%;background:var(--mu);flex:none}#vbar[data-v=listening] #vdot{background:var(--ok);animation:vp 1s ease-in-out infinite alternate}#vbar[data-v=thinking] #vdot{background:var(--ai);animation:vp .35s linear infinite alternate}#vbar[data-v=confirm]{border-color:var(--warn)}#vbar[data-v=confirm] #vdot{background:var(--warn)}
-@keyframes vp{to{transform:scale(1.7);opacity:.5}}
-#avi .o1{animation:mp 1.6s ease-in-out infinite alternate;transform-origin:50px 50px}#avi .o2{animation:mr 5s linear infinite;transform-origin:50px 50px}#avi .o3{animation:mr 11s linear infinite reverse;transform-origin:50px 50px}
-#av[data-v=listening] .o2{animation-duration:1.6s}#av[data-v=thinking] .o2{animation-duration:.6s}#av[data-v=thinking] .o1{animation-duration:.3s}
